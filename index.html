@@ -225,6 +225,19 @@
     .card-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
     .card-actions .btn { flex: 1; text-align: center; }
 
+    /* Badge Include Kapal pada Kartu Pulau */
+    .boat-badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 20px;
+      margin-bottom: 0.6rem;
+      align-self: flex-start;
+    }
+
     /* Section Kenapa Harus Travelora */
     .why-section {
       background: linear-gradient(135deg, #0a1f3d 0%, #0f2e59 100%);
@@ -298,7 +311,7 @@
     .itinerary-card h5 { color: #0a2e5c; font-size: 1rem; margin-bottom: 0.35rem; }
     .itinerary-card p { font-size: 0.92rem; color: #444; margin-bottom: 0.8rem; }
 
-    /* Gallery Objek Wisata - Ukuran Seragam */
+    /* Gallery Objek Wisata */
     .itinerary-gallery {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -372,7 +385,7 @@
       box-shadow: 0 0 0 2px rgba(10, 46, 92, 0.1);
     }
 
-    /* Styling Custom Add-on (Upgrade Exclude ke Include) */
+    /* Styling Custom Add-on */
     .addon-box {
       background: #fff8f1;
       border: 1px solid #fed7aa;
@@ -568,8 +581,9 @@
         <div class="card">
           <img src="images/ubud.jpg" alt="Explore Bali">
           <div class="card-body">
+            <span class="boat-badge" data-i18n="badgeBoatIncluded">Include Kapal / Fast Boat</span>
             <h3>Explore Bali</h3>
-            <p class="desc" data-i18n="cardBaliDesc">Ubud, Kintamani, Nusa Penida, Hotel Bintang 3 &amp; Transport AC.</p>
+            <p class="desc" data-i18n="cardBaliDesc">Ubud, Kintamani, Nusa Penida (Include Fast Boat PP), Hotel Bintang 3 &amp; Transport AC.</p>
             <p class="price"><span data-i18n="cardBaliPrice">Mulai Rp 1.850.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
             <div class="card-actions">
               <button type="button" class="btn btn-secondary" onclick="bukaDetail('bali')" data-i18n="btnDetails">Lihat Detail</button>
@@ -582,8 +596,9 @@
         <div class="card">
           <img src="https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=800&q=80" alt="Explore Lombok & Gili Trawangan">
           <div class="card-body">
+            <span class="boat-badge" data-i18n="badgeBoatIncluded">Include Kapal / Private Boat</span>
             <h3>Explore Lombok &amp; Gili Trawangan</h3>
-            <p class="desc" data-i18n="cardLombokDesc">Gili Trawangan, Pantai Kuta Mandalika, Bukit Merese, Desa Sade &amp; Hotel Bintang 3.</p>
+            <p class="desc" data-i18n="cardLombokDesc">Gili Trawangan (Include Private Boat 3 Gili), Kuta Mandalika, Bukit Merese &amp; Hotel Bintang 3.</p>
             <p class="price"><span data-i18n="cardLombokPrice">Mulai Rp 1.950.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
             <div class="card-actions">
               <button type="button" class="btn btn-secondary" onclick="bukaDetail('lombok')" data-i18n="btnDetails">Lihat Detail</button>
@@ -596,8 +611,9 @@
         <div class="card">
           <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=800&q=80" alt="Pulau Komodo & Labuan Bajo">
           <div class="card-body">
+            <span class="boat-badge" data-i18n="badgePhinisiIncluded">Include Kapal Phinisi AC</span>
             <h3>Pulau Komodo &amp; Labuan Bajo</h3>
-            <p class="desc" data-i18n="cardBajoDesc">Pulau Komodo, Pulau Padar, Pink Beach, Kapal Phinisi AC &amp; Hotel Bintang 3.</p>
+            <p class="desc" data-i18n="cardBajoDesc">Pulau Komodo, Pulau Padar, Pink Beach (Include Kapal Phinisi AC) &amp; Hotel Bintang 3.</p>
             <p class="price"><span data-i18n="cardBajoPrice">Mulai Rp 2.750.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
             <div class="card-actions">
               <button type="button" class="btn btn-secondary" onclick="bukaDetail('bajo')" data-i18n="btnDetails">Lihat Detail</button>
@@ -666,8 +682,9 @@
         <div class="card">
           <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" alt="Bunaken & Manado">
           <div class="card-body">
+            <span class="boat-badge" data-i18n="badgeBoatIncluded">Include Kapal / Boat PP</span>
             <h3>Bunaken &amp; Manado</h3>
-            <p class="desc" data-i18n="cardBunakenDesc">Taman Laut Bunaken, Snorkeling Terumbu Karang, Bukit Kasih, Kuliner Manado &amp; Hotel Bintang 3.</p>
+            <p class="desc" data-i18n="cardBunakenDesc">Taman Laut Bunaken (Include Boat PP), Snorkeling, Bukit Kasih, Kuliner Manado &amp; Hotel Bintang 3.</p>
             <p class="price"><span data-i18n="cardBunakenPrice">Mulai Rp 2.350.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
             <div class="card-actions">
               <button type="button" class="btn btn-secondary" onclick="bukaDetail('bunaken')" data-i18n="btnDetails">Lihat Detail</button>
@@ -680,8 +697,9 @@
         <div class="card">
           <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Raja Ampat">
           <div class="card-body">
+            <span class="boat-badge" data-i18n="badgeSpeedboatIncluded">Include Kapal Speedboat</span>
             <h3>Raja Ampat</h3>
-            <p class="desc" data-i18n="cardRajaDesc">Piaynemo, Wayag, Pasir Timbul, Snorkeling Arborek &amp; Hotel / Resort Bintang 3.</p>
+            <p class="desc" data-i18n="cardRajaDesc">Piaynemo, Wayag, Pasir Timbul, Arborek (Include Speedboat Antar-Pulau) &amp; Hotel / Resort Bintang 3.</p>
             <p class="price"><span data-i18n="cardRajaPrice">Mulai Rp 4.850.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
             <div class="card-actions">
               <button type="button" class="btn btn-secondary" onclick="bukaDetail('rajaampat')" data-i18n="btnDetails">Lihat Detail</button>
@@ -692,13 +710,14 @@
       </div>
     </div>
 
-    <!-- KATEGORI 2: INTERNASIONAL -->
+    <!-- KATEGORI 2: INTERNASIONAL (12 PAKET) -->
     <div id="paket-internasional" class="package-category">
       <div class="category-header">
         <h3 data-i18n="catIntTitle">Destinasi Internasional</h3>
         <span class="category-badge" data-i18n="catIntBadge">Luar Negeri</span>
       </div>
       <div class="grid">
+        <!-- 1. Malaysia -->
         <div class="card">
           <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=80" alt="Explore Malaysia">
           <div class="card-body">
@@ -712,11 +731,13 @@
           </div>
         </div>
 
+        <!-- 2. Vietnam -->
         <div class="card">
           <img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80" alt="Explore Vietnam">
           <div class="card-body">
+            <span class="boat-badge" data-i18n="badgeCruiseIncluded">Include Kapal Cruise</span>
             <h3>Explore Vietnam</h3>
-            <p class="desc" data-i18n="cardVietnamDesc">Hanoi, Ha Long Bay Cruise, Sapa / Da Nang, Hotel Bintang 3 &amp; Transport AC.</p>
+            <p class="desc" data-i18n="cardVietnamDesc">Hanoi, Ha Long Bay (Include Kapal Cruise), Sapa / Da Nang &amp; Hotel Bintang 3.</p>
             <p class="price"><span data-i18n="cardVietnamPrice">Mulai Rp 4.450.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
             <div class="card-actions">
               <button type="button" class="btn btn-secondary" onclick="bukaDetail('vietnam')" data-i18n="btnDetails">Lihat Detail</button>
@@ -725,11 +746,13 @@
           </div>
         </div>
 
+        <!-- 3. Thailand -->
         <div class="card">
           <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80" alt="Explore Thailand">
           <div class="card-body">
+            <span class="boat-badge" data-i18n="badgeBoatIncluded">Include Kapal / Boat</span>
             <h3>Explore Thailand</h3>
-            <p class="desc" data-i18n="cardThailandDesc">Bangkok, Wat Arun, Pattaya / Phuket, Wisata Belanja &amp; Hotel Bintang 3.</p>
+            <p class="desc" data-i18n="cardThailandDesc">Bangkok, Wat Arun (Include Boat Chao Phraya), Pattaya / Phuket &amp; Hotel Bintang 3.</p>
             <p class="price"><span data-i18n="cardThailandPrice">Mulai Rp 3.850.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
             <div class="card-actions">
               <button type="button" class="btn btn-secondary" onclick="bukaDetail('thailand')" data-i18n="btnDetails">Lihat Detail</button>
@@ -738,6 +761,7 @@
           </div>
         </div>
 
+        <!-- 4. Singapura -->
         <div class="card">
           <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=800&q=80" alt="Explore Singapura">
           <div class="card-body">
@@ -747,6 +771,119 @@
             <div class="card-actions">
               <button type="button" class="btn btn-secondary" onclick="bukaDetail('singapore')" data-i18n="btnDetails">Lihat Detail</button>
               <button type="button" class="btn" onclick="langsungBooking('singapore')" data-i18n="btnBook">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Jepang -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80" alt="Explore Jepang">
+          <div class="card-body">
+            <h3>Explore Jepang</h3>
+            <p class="desc" data-i18n="cardJapanDesc">Tokyo, Shibuya, Kyoto, Fushimi Inari, Osaka &amp; Hotel Bintang 3.</p>
+            <p class="price"><span data-i18n="cardJapanPrice">Mulai Rp 12.500.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" onclick="bukaDetail('japan')" data-i18n="btnDetails">Lihat Detail</button>
+              <button type="button" class="btn" onclick="langsungBooking('japan')" data-i18n="btnBook">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Korea Selatan -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=800&q=80" alt="Explore Korea Selatan">
+          <div class="card-body">
+            <h3>Explore Korea Selatan</h3>
+            <p class="desc" data-i18n="cardKoreaDesc">Seoul, Gyeongbokgung, Myeongdong, Nami Island &amp; Hotel Bintang 3.</p>
+            <p class="price"><span data-i18n="cardKoreaPrice">Mulai Rp 10.900.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" onclick="bukaDetail('korea')" data-i18n="btnDetails">Lihat Detail</button>
+              <button type="button" class="btn" onclick="langsungBooking('korea')" data-i18n="btnBook">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Taiwan -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1508248467877-aec1b08de376?auto=format&fit=crop&w=800&q=80" alt="Explore Taiwan">
+          <div class="card-body">
+            <h3>Explore Taiwan</h3>
+            <p class="desc" data-i18n="cardTaiwanDesc">Taipei 101, Jiufen Old Street, Shifen, Pasar Malam &amp; Hotel Bintang 3.</p>
+            <p class="price"><span data-i18n="cardTaiwanPrice">Mulai Rp 6.950.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" onclick="bukaDetail('taiwan')" data-i18n="btnDetails">Lihat Detail</button>
+              <button type="button" class="btn" onclick="langsungBooking('taiwan')" data-i18n="btnBook">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Filipina -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=800&q=80" alt="Explore Filipina">
+          <div class="card-body">
+            <span class="boat-badge" data-i18n="badgeBoatIncluded">Include Kapal Island Hopping</span>
+            <h3>Explore Filipina</h3>
+            <p class="desc" data-i18n="cardPhilippinesDesc">Boracay / Palawan, Island Hopping (Include Boat), Laguna Kristal &amp; Hotel Bintang 3.</p>
+            <p class="price"><span data-i18n="cardPhilippinesPrice">Mulai Rp 4.850.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" onclick="bukaDetail('philippines')" data-i18n="btnDetails">Lihat Detail</button>
+              <button type="button" class="btn" onclick="langsungBooking('philippines')" data-i18n="btnBook">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Kamboja -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1540611025311-01df3cef54b5?auto=format&fit=crop&w=800&q=80" alt="Explore Kamboja">
+          <div class="card-body">
+            <h3>Explore Kamboja</h3>
+            <p class="desc" data-i18n="cardCambodiaDesc">Siem Reap, Angkor Wat, Ta Prohm, Pub Street &amp; Hotel Bintang 3.</p>
+            <p class="price"><span data-i18n="cardCambodiaPrice">Mulai Rp 4.150.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" onclick="bukaDetail('cambodia')" data-i18n="btnDetails">Lihat Detail</button>
+              <button type="button" class="btn" onclick="langsungBooking('cambodia')" data-i18n="btnBook">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. Turki -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=80" alt="Explore Turki">
+          <div class="card-body">
+            <h3>Explore Turki</h3>
+            <p class="desc" data-i18n="cardTurkeyDesc">Istanbul, Hagia Sophia, Cappadocia, Bosphorus Cruise &amp; Hotel Bintang 3.</p>
+            <p class="price"><span data-i18n="cardTurkeyPrice">Mulai Rp 13.900.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" onclick="bukaDetail('turkey')" data-i18n="btnDetails">Lihat Detail</button>
+              <button type="button" class="btn" onclick="langsungBooking('turkey')" data-i18n="btnBook">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. Dubai -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80" alt="Explore Dubai">
+          <div class="card-body">
+            <h3>Explore Dubai</h3>
+            <p class="desc" data-i18n="cardDubaiDesc">Burj Khalifa, Dubai Mall, Desert Safari, Palm Jumeirah &amp; Hotel Bintang 3.</p>
+            <p class="price"><span data-i18n="cardDubaiPrice">Mulai Rp 14.500.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" onclick="bukaDetail('dubai')" data-i18n="btnDetails">Lihat Detail</button>
+              <button type="button" class="btn" onclick="langsungBooking('dubai')" data-i18n="btnBook">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12. Australia -->
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=800&q=80" alt="Explore Australia">
+          <div class="card-body">
+            <h3>Explore Australia</h3>
+            <p class="desc" data-i18n="cardAustraliaDesc">Sydney Opera House, Harbour Bridge, Melbourne, Great Ocean Road &amp; Hotel Bintang 3.</p>
+            <p class="price"><span data-i18n="cardAustraliaPrice">Mulai Rp 15.800.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" onclick="bukaDetail('australia')" data-i18n="btnDetails">Lihat Detail</button>
+              <button type="button" class="btn" onclick="langsungBooking('australia')" data-i18n="btnBook">Pesan Sekarang</button>
             </div>
           </div>
         </div>
@@ -943,13 +1080,13 @@
               <select id="pilihanHotel" onchange="hitungTotal()">
                 <option value="Hotel Bintang 3 (Default)" data-id="Hotel Bintang 3 (Default — Termasuk Paket)" data-en="3-Star Hotel (Default — Included in Package)">Hotel Bintang 3 (Default — Termasuk Paket)</option>
                 <option value="Hotel Bintang 4 (Upgrade)" data-id="Hotel Bintang 4 (Upgrade — Konfirmasi via WA)" data-en="4-Star Hotel (Upgrade — Confirm via WA)">Hotel Bintang 4 (Upgrade — Konfirmasi via WA)</option>
-                <option value="Hotel Bintang 5 (Upgrade)" data-id="Hotel Bintang 5 (Upgrade — Konfirmasi via WA)" data-en="5-Star Hotel (Upgrade — Confirm via WA)">Hotel Bintang 5 (Upgrade — Confirm via WA)</option>
+                <option value="Hotel Bintang 5 (Upgrade)" data-id="Hotel Bintang 5 (Upgrade — Konfirmasi via WA)" data-en="5-Star Hotel (Upgrade — Confirm via WA)">Hotel Bintang 5 (Upgrade — Konfirmasi via WA)</option>
                 <option value="Villa (Upgrade)" data-id="Villa (Upgrade — Konfirmasi via WA)" data-en="Villa (Upgrade — Confirm via WA)">Villa (Upgrade — Konfirmasi via WA)</option>
               </select>
             </div>
           </div>
 
-          <!-- CUSTOM ADD-ON (UPGRADE EXCLUDE KE INCLUDE) -->
+          <!-- CUSTOM ADD-ON -->
           <div class="addon-box">
             <div class="addon-title" data-i18n="addonTitle">Custom Tambahan (Upgrade Exclude ke Include)</div>
             <div class="addon-subtitle" data-i18n="addonSub">Centang jika ingin menambahkan layanan di bawah ini ke dalam paket. Biaya tambahan akan dikonfirmasi langsung oleh admin via WhatsApp.</div>
@@ -1009,11 +1146,15 @@
         catIdBadge: "Domestik",
         catIntTitle: "Destinasi Internasional",
         catIntBadge: "Luar Negeri",
-        cardBaliDesc: "Ubud, Kintamani, Nusa Penida, Hotel Bintang 3 & Transport AC.",
+        badgeBoatIncluded: "Include Kapal / Boat",
+        badgePhinisiIncluded: "Include Kapal Phinisi AC",
+        badgeSpeedboatIncluded: "Include Kapal Speedboat",
+        badgeCruiseIncluded: "Include Kapal Cruise",
+        cardBaliDesc: "Ubud, Kintamani, Nusa Penida (Include Fast Boat PP), Hotel Bintang 3 & Transport AC.",
         cardBaliPrice: "Mulai Rp 1.850.000 / pax",
-        cardLombokDesc: "Gili Trawangan, Pantai Kuta Mandalika, Bukit Merese, Desa Sade & Hotel Bintang 3.",
+        cardLombokDesc: "Gili Trawangan (Include Private Boat 3 Gili), Kuta Mandalika, Bukit Merese & Hotel Bintang 3.",
         cardLombokPrice: "Mulai Rp 1.950.000 / pax",
-        cardBajoDesc: "Pulau Komodo, Pulau Padar, Pink Beach, Kapal Phinisi AC & Hotel Bintang 3.",
+        cardBajoDesc: "Pulau Komodo, Pulau Padar, Pink Beach (Include Kapal Phinisi AC) & Hotel Bintang 3.",
         cardBajoPrice: "Mulai Rp 2.750.000 / pax",
         cardBromoDesc: "Jeep Bromo, Penanjakan, Kawah Bromo, Pasir Berbisik, Wisata Apel, Hotel Bintang 3 & Opsi Kereta / Hiace / Bus.",
         cardBromoPrice: "Mulai Rp 950.000 / pax",
@@ -1023,18 +1164,34 @@
         cardJogjaPrice: "Mulai Rp 1.250.000 / pax",
         cardBandungDesc: "Kawah Putih, Tangkuban Perahu, Braga, Kuliner Bandung, Hotel Bintang 3 & Opsi Kereta / Hiace / Bus.",
         cardBandungPrice: "Mulai Rp 1.150.000 / pax",
-        cardBunakenDesc: "Taman Laut Bunaken, Snorkeling Terumbu Karang, Bukit Kasih, Kuliner Manado & Hotel Bintang 3.",
+        cardBunakenDesc: "Taman Laut Bunaken (Include Boat PP), Snorkeling, Bukit Kasih, Kuliner Manado & Hotel Bintang 3.",
         cardBunakenPrice: "Mulai Rp 2.350.000 / pax",
-        cardRajaDesc: "Piaynemo, Wayag, Pasir Timbul, Snorkeling Arborek & Hotel / Resort Bintang 3.",
+        cardRajaDesc: "Piaynemo, Wayag, Pasir Timbul, Arborek (Include Speedboat Antar-Pulau) & Hotel / Resort Bintang 3.",
         cardRajaPrice: "Mulai Rp 4.850.000 / pax",
         cardMalaysiaDesc: "Kuala Lumpur, Twin Towers, Batu Caves, Genting Highlands & Hotel Bintang 3.",
         cardMalaysiaPrice: "Mulai Rp 3.250.000 / pax",
-        cardVietnamDesc: "Hanoi, Ha Long Bay Cruise, Sapa / Da Nang, Hotel Bintang 3 & Transport AC.",
+        cardVietnamDesc: "Hanoi, Ha Long Bay (Include Kapal Cruise), Sapa / Da Nang & Hotel Bintang 3.",
         cardVietnamPrice: "Mulai Rp 4.450.000 / pax",
-        cardThailandDesc: "Bangkok, Wat Arun, Pattaya / Phuket, Wisata Belanja & Hotel Bintang 3.",
+        cardThailandDesc: "Bangkok, Wat Arun (Include Boat Chao Phraya), Pattaya / Phuket & Hotel Bintang 3.",
         cardThailandPrice: "Mulai Rp 3.850.000 / pax",
         cardSingaporeDesc: "Marina Bay Sands, Merlion Park, Gardens by the Bay, Sentosa & Hotel Bintang 3.",
         cardSingaporePrice: "Mulai Rp 3.650.000 / pax",
+        cardJapanDesc: "Tokyo, Shibuya, Kyoto, Fushimi Inari, Osaka & Hotel Bintang 3.",
+        cardJapanPrice: "Mulai Rp 12.500.000 / pax",
+        cardKoreaDesc: "Seoul, Gyeongbokgung, Myeongdong, Nami Island & Hotel Bintang 3.",
+        cardKoreaPrice: "Mulai Rp 10.900.000 / pax",
+        cardTaiwanDesc: "Taipei 101, Jiufen Old Street, Shifen, Pasar Malam & Hotel Bintang 3.",
+        cardTaiwanPrice: "Mulai Rp 6.950.000 / pax",
+        cardPhilippinesDesc: "Boracay / Palawan, Island Hopping (Include Boat), Laguna Kristal & Hotel Bintang 3.",
+        cardPhilippinesPrice: "Mulai Rp 4.850.000 / pax",
+        cardCambodiaDesc: "Siem Reap, Angkor Wat, Ta Prohm, Pub Street & Hotel Bintang 3.",
+        cardCambodiaPrice: "Mulai Rp 4.150.000 / pax",
+        cardTurkeyDesc: "Istanbul, Hagia Sophia, Cappadocia, Bosphorus Cruise & Hotel Bintang 3.",
+        cardTurkeyPrice: "Mulai Rp 13.900.000 / pax",
+        cardDubaiDesc: "Burj Khalifa, Dubai Mall, Desert Safari, Palm Jumeirah & Hotel Bintang 3.",
+        cardDubaiPrice: "Mulai Rp 14.500.000 / pax",
+        cardAustraliaDesc: "Sydney Opera House, Harbour Bridge, Melbourne, Great Ocean Road & Hotel Bintang 3.",
+        cardAustraliaPrice: "Mulai Rp 15.800.000 / pax",
         cardDurationNote: "Pilihan durasi tersedia saat pemesanan",
         cardJavaNote: "Tersedia opsi Kereta Api, Hiace, Bus & Pesawat",
         btnDetails: "Lihat Detail",
@@ -1108,11 +1265,15 @@
         catIdBadge: "Domestic",
         catIntTitle: "International Destinations",
         catIntBadge: "Overseas",
-        cardBaliDesc: "Ubud, Kintamani, Nusa Penida, 3-Star Hotel & AC Transport.",
+        badgeBoatIncluded: "Boat Included",
+        badgePhinisiIncluded: "AC Phinisi Boat Included",
+        badgeSpeedboatIncluded: "Speedboat Included",
+        badgeCruiseIncluded: "Cruise Ship Included",
+        cardBaliDesc: "Ubud, Kintamani, Nusa Penida (Round-trip Fast Boat Included), 3-Star Hotel & AC Transport.",
         cardBaliPrice: "From IDR 1,850,000 / pax",
-        cardLombokDesc: "Gili Trawangan, Kuta Mandalika Beach, Merese Hill, Sade Village & 3-Star Hotel.",
+        cardLombokDesc: "Gili Trawangan (Private Boat Included), Kuta Mandalika, Merese Hill & 3-Star Hotel.",
         cardLombokPrice: "From IDR 1,950,000 / pax",
-        cardBajoDesc: "Komodo Island, Padar Island, Pink Beach, AC Phinisi Boat & 3-Star Hotel.",
+        cardBajoDesc: "Komodo Island, Padar Island, Pink Beach (AC Phinisi Boat Included) & 3-Star Hotel.",
         cardBajoPrice: "From IDR 2,750,000 / pax",
         cardBromoDesc: "Bromo Jeep, Penanjakan, Bromo Crater, Whispering Sand, Apple Picking, 3-Star Hotel & Train/Hiace/Bus Option.",
         cardBromoPrice: "From IDR 950,000 / pax",
@@ -1122,18 +1283,34 @@
         cardJogjaPrice: "From IDR 1,250,000 / pax",
         cardBandungDesc: "White Crater, Tangkuban Perahu, Braga, Bandung Culinary, 3-Star Hotel & Train/Hiace/Bus Option.",
         cardBandungPrice: "From IDR 1,150,000 / pax",
-        cardBunakenDesc: "Bunaken Marine Park, Coral Reef Snorkeling, Bukit Kasih, Manado Culinary & 3-Star Hotel.",
+        cardBunakenDesc: "Bunaken Marine Park (Round-trip Boat Included), Snorkeling, Bukit Kasih & 3-Star Hotel.",
         cardBunakenPrice: "From IDR 2,350,000 / pax",
-        cardRajaDesc: "Piaynemo, Wayag, Pasir Timbul, Arborek Snorkeling & 3-Star Hotel / Resort.",
+        cardRajaDesc: "Piaynemo, Wayag, Pasir Timbul, Arborek (Island-hopping Speedboat Included) & 3-Star Resort.",
         cardRajaPrice: "From IDR 4,850,000 / pax",
         cardMalaysiaDesc: "Kuala Lumpur, Twin Towers, Batu Caves, Genting Highlands & 3-Star Hotel.",
         cardMalaysiaPrice: "From IDR 3,250,000 / pax",
-        cardVietnamDesc: "Hanoi, Ha Long Bay Cruise, Sapa / Da Nang, 3-Star Hotel & AC Transport.",
+        cardVietnamDesc: "Hanoi, Ha Long Bay (Cruise Included), Sapa / Da Nang & 3-Star Hotel.",
         cardVietnamPrice: "From IDR 4,450,000 / pax",
-        cardThailandDesc: "Bangkok, Wat Arun, Pattaya / Phuket, Shopping Tour & 3-Star Hotel.",
+        cardThailandDesc: "Bangkok, Wat Arun (Chao Phraya Boat Included), Pattaya / Phuket & 3-Star Hotel.",
         cardThailandPrice: "From IDR 3,850,000 / pax",
         cardSingaporeDesc: "Marina Bay Sands, Merlion Park, Gardens by the Bay, Sentosa & 3-Star Hotel.",
         cardSingaporePrice: "From IDR 3,650,000 / pax",
+        cardJapanDesc: "Tokyo, Shibuya, Kyoto, Fushimi Inari, Osaka & 3-Star Hotel.",
+        cardJapanPrice: "From IDR 12,500,000 / pax",
+        cardKoreaDesc: "Seoul, Gyeongbokgung, Myeongdong, Nami Island & 3-Star Hotel.",
+        cardKoreaPrice: "From IDR 10,900,000 / pax",
+        cardTaiwanDesc: "Taipei 101, Jiufen Old Street, Shifen, Night Market & 3-Star Hotel.",
+        cardTaiwanPrice: "From IDR 6,950,000 / pax",
+        cardPhilippinesDesc: "Boracay / Palawan, Island Hopping (Boat Included), Crystal Lagoon & 3-Star Hotel.",
+        cardPhilippinesPrice: "From IDR 4,850,000 / pax",
+        cardCambodiaDesc: "Siem Reap, Angkor Wat, Ta Prohm, Pub Street & 3-Star Hotel.",
+        cardCambodiaPrice: "From IDR 4,150,000 / pax",
+        cardTurkeyDesc: "Istanbul, Hagia Sophia, Cappadocia, Bosphorus Cruise & 3-Star Hotel.",
+        cardTurkeyPrice: "From IDR 13,900,000 / pax",
+        cardDubaiDesc: "Burj Khalifa, Dubai Mall, Desert Safari, Palm Jumeirah & 3-Star Hotel.",
+        cardDubaiPrice: "From IDR 14,500,000 / pax",
+        cardAustraliaDesc: "Sydney Opera House, Harbour Bridge, Melbourne, Great Ocean Road & 3-Star Hotel.",
+        cardAustraliaPrice: "From IDR 15,800,000 / pax",
         cardDurationNote: "Duration options available during booking",
         cardJavaNote: "Available via Train, Hiace, Bus & Flight",
         btnDetails: "View Details",
@@ -1206,11 +1383,11 @@
         isJava: false,
         durasiDefault: "3H2M",
         hargaAngka: 1850000,
-        kategori: { id: "Domestik • Wisata Budaya, Alam & Bahari", en: "Domestic • Culture, Nature & Marine Tour" },
+        kategori: { id: "Domestik • Include Fast Boat PP", en: "Domestic • Round-trip Fast Boat Included" },
         harga: { id: "Mulai Rp 1.850.000 / pax", en: "From IDR 1,850,000 / pax" },
         deskripsi: {
-          id: "Paket liburan lengkap menikmati Ubud, Kintamani, dan Nusa Penida dengan minimal Hotel Bintang 3. Durasi perjalanan & upgrade akomodasi dapat dipilih saat pemesanan.",
-          en: "Complete holiday package exploring Ubud, Kintamani, and Nusa Penida with a minimum 3-Star Hotel. Duration and hotel upgrades can be selected during booking."
+          id: "Paket liburan lengkap menikmati Ubud, Kintamani, dan Nusa Penida (sudah termasuk kapal Fast Boat PP) dengan minimal Hotel Bintang 3.",
+          en: "Complete holiday package exploring Ubud, Kintamani, and Nusa Penida (round-trip Fast Boat included) with a minimum 3-Star Hotel."
         },
         itinerary: [
           {
@@ -1227,15 +1404,15 @@
           {
             judul: "Tour Nusa Penida",
             kegiatan: {
-              id: "Fast boat dari Sanur -> Kelingking Beach, Broken Beach, Crystal Bay -> Kembali ke hotel.",
-              en: "Fast boat from Sanur -> Kelingking Beach, Broken Beach, Crystal Bay -> Return to hotel."
+              id: "Fast boat PP dari Sanur -> Kelingking Beach, Broken Beach, Crystal Bay -> Kembali ke hotel.",
+              en: "Round-trip fast boat from Sanur -> Kelingking Beach, Broken Beach, Crystal Bay -> Return to hotel."
             },
             foto: [{ label: "Nusa Penida", url: "images/nusa penida.jpg" }]
           }
         ],
         include: {
-          id: ["Hotel bintang 3 + sarapan", "Transportasi AC + driver/guide", "Tiket fast boat PP Nusa Penida", "Tiket masuk objek wisata"],
-          en: ["3-star hotel + breakfast", "AC transport + driver/guide", "Round-trip fast boat to Nusa Penida", "Entrance tickets to attractions"]
+          id: ["Kapal Fast Boat PP ke Nusa Penida", "Hotel bintang 3 + sarapan", "Transportasi AC + driver/guide", "Tiket masuk objek wisata"],
+          en: ["Round-trip Fast Boat to Nusa Penida", "3-star hotel + breakfast", "AC transport + driver/guide", "Entrance tickets to attractions"]
         },
         exclude: {
           id: ["Tiket pesawat PP", "Makan di luar program", "Tip driver/guide (sukarela)"],
@@ -1252,33 +1429,25 @@
         isJava: false,
         durasiDefault: "3H2M",
         hargaAngka: 1950000,
-        kategori: { id: "Domestik • Wisata Bahari & Budaya", en: "Domestic • Marine & Culture Tour" },
+        kategori: { id: "Domestik • Include Private Boat 3 Gili", en: "Domestic • 3 Gili Private Boat Included" },
         harga: { id: "Mulai Rp 1.950.000 / pax", en: "From IDR 1,950,000 / pax" },
         deskripsi: {
-          id: "Nikmati kejernihan laut Gili Trawangan, keindahan Pantai Kuta Mandalika, Bukit Merese, dan budaya Desa Sasak Sade dengan minimal Hotel Bintang 3.",
-          en: "Enjoy the crystal-clear waters of Gili Trawangan, Kuta Mandalika Beach, Merese Hill, and Sasak Sade Village with a minimum 3-Star Hotel."
+          id: "Nikmati kejernihan laut Gili Trawangan (sudah termasuk Private Boat wisata 3 Gili), Pantai Kuta Mandalika, dan Bukit Merese dengan minimal Hotel Bintang 3.",
+          en: "Enjoy Gili Trawangan (private boat for 3 Gili included), Kuta Mandalika Beach, and Merese Hill with a minimum 3-Star Hotel."
         },
         itinerary: [
           {
-            judul: "Mandalika - Desa Sade - Bukit Merese",
-            kegiatan: {
-              id: "Penjemputan Bandara -> Desa Adat Sade -> Pantai Kuta Mandalika -> Sunset Bukit Merese.",
-              en: "Airport pickup -> Sade Traditional Village -> Kuta Mandalika Beach -> Merese Hill sunset."
-            },
-            foto: [{ label: "Gili & Lombok", url: "https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=500&q=80" }]
-          },
-          {
             judul: "Snorkeling Gili Trawangan",
             kegiatan: {
-              id: "Private boat ke Gili Trawangan -> Snorkeling 3 Gili -> Bersepeda santai keliling pulau.",
-              en: "Private boat to Gili Trawangan -> 3 Gili snorkeling -> Cycling around the island."
+              id: "Private boat ke Gili Trawangan, Meno & Air -> Snorkeling 3 Gili -> Bersepeda santai keliling pulau.",
+              en: "Private boat to Gili Trawangan, Meno & Air -> 3 Gili snorkeling -> Cycling around the island."
             },
-            foto: [{ label: "Gili Trawangan", url: "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=500&q=80" }]
+            foto: [{ label: "Gili Trawangan", url: "https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?auto=format&fit=crop&w=500&q=80" }]
           }
         ],
         include: {
-          id: ["Hotel bintang 3 + sarapan", "Transportasi AC + driver/guide", "Private boat & alat snorkeling Gili", "Tiket masuk objek wisata"],
-          en: ["3-star hotel + breakfast", "AC transport + driver/guide", "Private boat & snorkeling gear", "Entrance tickets to attractions"]
+          id: ["Kapal Private Boat wisata 3 Gili", "Alat snorkeling & pelampung", "Hotel bintang 3 + sarapan", "Transportasi AC + driver/guide"],
+          en: ["Private boat for 3 Gili hopping", "Snorkeling gear & life vest", "3-star hotel + breakfast", "AC transport + driver/guide"]
         },
         exclude: {
           id: ["Tiket pesawat PP", "Makan di luar program", "Tip driver/guide (sukarela)"],
@@ -1295,33 +1464,25 @@
         isJava: false,
         durasiDefault: "3H2M",
         hargaAngka: 2750000,
-        kategori: { id: "Domestik • Liveaboard / Wisata Bahari", en: "Domestic • Liveaboard / Marine Tour" },
+        kategori: { id: "Domestik • Include Kapal Phinisi AC", en: "Domestic • AC Phinisi Boat Included" },
         harga: { id: "Mulai Rp 2.750.000 / pax", en: "From IDR 2,750,000 / pax" },
         deskripsi: {
-          id: "Berlayar di kapal Phinisi AC menuju Pulau Komodo, Pulau Padar, dan Pink Beach dengan fasilitas minimal Hotel Bintang 3.",
-          en: "Sail aboard an AC Phinisi boat to Komodo Island, Padar Island, and Pink Beach with a minimum 3-Star Hotel."
+          id: "Berlayar di kapal Phinisi AC (sudah termasuk kapal untuk seluruh rute antar-pulau) menuju Pulau Komodo, Pulau Padar, dan Pink Beach.",
+          en: "Sail aboard an AC Phinisi boat (all island-hopping boat transport included) to Komodo Island, Padar Island, and Pink Beach."
         },
         itinerary: [
-          {
-            judul: "Kelor - Manjarite - Kalong",
-            kegiatan: {
-              id: "Trekking Pulau Kelor -> Snorkeling Manjarite -> Sunset di Pulau Kalong.",
-              en: "Kelor Island trekking -> Manjarite snorkeling -> Sunset at Kalong Island."
-            },
-            foto: [{ label: "Phinisi Boat", url: "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=500&q=80" }]
-          },
           {
             judul: "Padar - Pink Beach - Pulau Komodo",
             kegiatan: {
               id: "Sunrise Pulau Padar -> Pink Beach -> Bertemu Komodo -> Manta Point.",
               en: "Padar Island sunrise -> Pink Beach -> Meet Komodo dragons -> Manta Point."
             },
-            foto: [{ label: "Pulau Padar", url: "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=500&q=80" }]
+            foto: [{ label: "Phinisi & Komodo", url: "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=500&q=80" }]
           }
         ],
         include: {
-          id: ["Kabin Phinisi AC & Hotel bintang 3", "Makan 3x sehari di kapal", "Alat snorkeling & dokumentasi"],
-          en: ["AC Phinisi cabin & 3-star hotel", "3 meals a day on board", "Snorkeling gear & documentation"]
+          id: ["Kapal Phinisi AC (transport antar-pulau)", "Kabin Phinisi & Hotel bintang 3", "Makan 3x sehari di kapal", "Alat snorkeling & dokumentasi"],
+          en: ["AC Phinisi boat (island-hopping transport)", "Phinisi cabin & 3-star hotel", "3 meals a day on board", "Snorkeling gear & documentation"]
         },
         exclude: {
           id: ["Tiket pesawat PP", "Tiket masuk TN Komodo", "Tip kru kapal"],
@@ -1341,23 +1502,15 @@
         kategori: { id: "Domestik (Jawa) • Kereta / Hiace / Bus", en: "Domestic (Java) • Train / Hiace / Bus" },
         harga: { id: "Mulai Rp 950.000 / pax", en: "From IDR 950,000 / pax" },
         deskripsi: {
-          id: "Mengejar golden sunrise di Bromo naik Jeep 4x4 dan wisata petik apel di Malang. Tersedia pilihan transportasi darat terjangkau (Kereta Api, Hiace, atau Bus Pariwisata) serta minimal Hotel Bintang 3.",
-          en: "Chase the golden sunrise at Mount Bromo by 4x4 Jeep and enjoy apple picking in Malang. Affordable land transport options available (Train, Hiace, or Tour Bus) with a minimum 3-Star Hotel."
+          id: "Mengejar golden sunrise di Bromo naik Jeep 4x4 dan wisata petik apel di Malang. Tersedia pilihan transportasi darat terjangkau (Kereta Api, Hiace, atau Bus Pariwisata).",
+          en: "Chase the golden sunrise at Mount Bromo by 4x4 Jeep and enjoy apple picking in Malang. Affordable land transport options available (Train, Hiace, or Tour Bus)."
         },
         itinerary: [
           {
-            judul: "Malang - Bromo",
+            judul: "Sunrise Bromo - Malang",
             kegiatan: {
-              id: "Penjemputan Stasiun/Terminal Malang -> Wisata petik apel -> Menuju hotel di Bromo.",
-              en: "Malang station/terminal pickup -> Apple picking tour -> Transfer to hotel in Bromo."
-            },
-            foto: [{ label: "Apple Picking", url: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=500&q=80" }]
-          },
-          {
-            judul: { id: "Sunrise Bromo - Pulang", en: "Bromo Sunrise - Return" },
-            kegiatan: {
-              id: "Jeep 4x4 ke Penanjakan -> Kawah Bromo -> Pasir Berbisik -> Kembali ke Malang.",
-              en: "4x4 Jeep to Penanjakan -> Bromo Crater -> Whispering Sand -> Return to Malang."
+              id: "Jeep 4x4 ke Penanjakan -> Kawah Bromo -> Pasir Berbisik -> Wisata Petik Apel.",
+              en: "4x4 Jeep to Penanjakan -> Bromo Crater -> Whispering Sand -> Apple picking tour."
             },
             foto: [{ label: "Sunrise Bromo", url: "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=500&q=80" }]
           }
@@ -1384,25 +1537,17 @@
         kategori: { id: "Domestik (Jawa) • Kereta / Hiace / Bus", en: "Domestic (Java) • Train / Hiace / Bus" },
         harga: { id: "Mulai Rp 1.450.000 / pax", en: "From IDR 1,450,000 / pax" },
         deskripsi: {
-          id: "Saksikan fenomena Blue Fire Kawah Ijen, hutan Djawatan Benculuk, dan Pantai Pulau Merah. Tersedia pilihan transportasi terjangkau (Kereta Api, Hiace, atau Bus) dengan minimal Hotel Bintang 3.",
-          en: "Witness the Blue Fire at Ijen Crater, Djawatan Benculuk forest, and Red Island Beach. Affordable transport options available (Train, Hiace, or Bus) with a minimum 3-Star Hotel."
+          id: "Saksikan fenomena Blue Fire Kawah Ijen, hutan Djawatan Benculuk, dan Pantai Pulau Merah dengan pilihan Kereta Api, Hiace, atau Bus.",
+          en: "Witness the Blue Fire at Ijen Crater, Djawatan Benculuk forest, and Red Island Beach with Train, Hiace, or Bus options."
         },
         itinerary: [
           {
-            judul: "Djawatan - Pulau Merah",
+            judul: "Kawah Ijen - Djawatan",
             kegiatan: {
-              id: "Penjemputan Stasiun/Terminal Banyuwangi -> Hutan Djawatan -> Sunset Pantai Pulau Merah.",
-              en: "Banyuwangi station/terminal pickup -> Djawatan forest -> Red Island Beach sunset."
+              id: "Trekking Kawah Ijen Blue Fire -> Hutan Djawatan -> Sunset Pantai Pulau Merah.",
+              en: "Ijen Crater Blue Fire trekking -> Djawatan forest -> Red Island Beach sunset."
             },
             foto: [{ label: "Banyuwangi", url: "https://images.unsplash.com/photo-1548567117-02328f050eaa?auto=format&fit=crop&w=500&q=80" }]
-          },
-          {
-            judul: "Kawah Ijen - Baluran",
-            kegiatan: {
-              id: "Trekking Kawah Ijen Blue Fire -> Taman Nasional Baluran -> Pengantaran pulang.",
-              en: "Ijen Crater Blue Fire trekking -> Baluran National Park -> Return drop-off."
-            },
-            foto: [{ label: "Kawah Ijen", url: "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=500&q=80" }]
           }
         ],
         include: {
@@ -1427,25 +1572,17 @@
         kategori: { id: "Domestik (Jawa) • Kereta / Hiace / Bus", en: "Domestic (Java) • Train / Hiace / Bus" },
         harga: { id: "Mulai Rp 1.250.000 / pax", en: "From IDR 1,250,000 / pax" },
         deskripsi: {
-          id: "Wisata budaya & sejarah Yogyakarta: Candi Borobudur, Prambanan, Keraton, dan Malioboro. Hemat & nyaman dengan pilihan Kereta Api, Hiace, atau Bus Pariwisata + Hotel Bintang 3.",
-          en: "Cultural & historical tour in Yogyakarta: Borobudur, Prambanan, Royal Palace, and Malioboro. Affordable & comfortable via Train, Hiace, or Tour Bus + 3-Star Hotel."
+          id: "Wisata budaya & sejarah Yogyakarta: Candi Borobudur, Prambanan, Keraton, dan Malioboro. Hemat & nyaman dengan pilihan Kereta Api, Hiace, atau Bus Pariwisata.",
+          en: "Cultural & historical tour in Yogyakarta: Borobudur, Prambanan, Royal Palace, and Malioboro. Affordable & comfortable via Train, Hiace, or Tour Bus."
         },
         itinerary: [
           {
-            judul: "Borobudur - Malioboro",
+            judul: "Borobudur - Prambanan - Malioboro",
             kegiatan: {
-              id: "Penjemputan Stasiun Tugu/Terminal -> Candi Borobudur -> Wisata malam Malioboro.",
-              en: "Tugu Station/Terminal pickup -> Borobudur Temple -> Night walk at Malioboro."
+              id: "Candi Borobudur -> Keraton Yogyakarta -> Candi Prambanan -> Wisata malam Malioboro.",
+              en: "Borobudur Temple -> Yogyakarta Palace -> Prambanan Temple -> Night walk at Malioboro."
             },
             foto: [{ label: "Yogyakarta", url: "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=500&q=80" }]
-          },
-          {
-            judul: "Keraton - Prambanan",
-            kegiatan: {
-              id: "Keraton Yogyakarta -> Taman Sari -> Candi Prambanan -> Belanja oleh-oleh.",
-              en: "Yogyakarta Palace -> Taman Sari -> Prambanan Temple -> Souvenir shopping."
-            },
-            foto: [{ label: "Prambanan", url: "https://images.unsplash.com/photo-1584810359583-96fc3448beaa?auto=format&fit=crop&w=500&q=80" }]
           }
         ],
         include: {
@@ -1470,25 +1607,17 @@
         kategori: { id: "Domestik (Jawa) • Kereta / Hiace / Bus", en: "Domestic (Java) • Train / Hiace / Bus" },
         harga: { id: "Mulai Rp 1.150.000 / pax", en: "From IDR 1,150,000 / pax" },
         deskripsi: {
-          id: "Liburan seru & hemat ke Bandung dan Lembang: Kawah Putih, Tangkuban Perahu, Braga, dan wisata kuliner. Bisa pilih berangkat dengan Kereta Api, Hiace, atau Bus Pariwisata.",
-          en: "Fun & affordable getaway to Bandung and Lembang: White Crater, Tangkuban Perahu, Braga, and culinary tour. Available via Train, Hiace, or Tour Bus."
+          id: "Liburan seru & hemat ke Bandung dan Lembang: Kawah Putih, Tangkuban Perahu, Braga, dan wisata kuliner dengan pilihan Kereta Api, Hiace, atau Bus.",
+          en: "Fun & affordable getaway to Bandung and Lembang: White Crater, Tangkuban Perahu, Braga, and culinary tour via Train, Hiace, or Bus."
         },
         itinerary: [
           {
-            judul: "Lembang - Tangkuban Perahu",
+            judul: "Lembang - Kawah Putih - Braga",
             kegiatan: {
-              id: "Penjemputan Stasiun/Meeting Point -> Tangkuban Perahu -> Wisata Lembang -> Check-in hotel.",
-              en: "Station/Meeting Point pickup -> Tangkuban Perahu -> Lembang tour -> Hotel check-in."
+              id: "Tangkuban Perahu -> Kawah Putih Ciwidey -> Jalan Braga & kuliner Bandung.",
+              en: "Tangkuban Perahu -> Ciwidey White Crater -> Braga Street & Bandung culinary."
             },
             foto: [{ label: "Bandung", url: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=500&q=80" }]
-          },
-          {
-            judul: "Kawah Putih - Braga",
-            kegiatan: {
-              id: "Kawah Putih Ciwidey -> Jalan Braga -> Wisata kuliner & oleh-oleh Bandung.",
-              en: "Ciwidey White Crater -> Braga Street -> Bandung culinary & souvenir shopping."
-            },
-            foto: [{ label: "Kawah Putih", url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" }]
           }
         ],
         include: {
@@ -1510,25 +1639,25 @@
         isJava: false,
         durasiDefault: "3H2M",
         hargaAngka: 2350000,
-        kategori: { id: "Domestik • Wisata Bahari & Kuliner", en: "Domestic • Marine & Culinary Tour" },
+        kategori: { id: "Domestik • Include Boat PP Bunaken", en: "Domestic • Round-trip Boat Included" },
         harga: { id: "Mulai Rp 2.350.000 / pax", en: "From IDR 2,350,000 / pax" },
         deskripsi: {
-          id: "Jelajahi keindahan bawah laut Taman Nasional Bunaken, Bukit Kasih Kanonang, dan wisata kuliner khas Manado dengan minimal Hotel Bintang 3.",
-          en: "Explore the underwater paradise of Bunaken National Park, Bukit Kasih, and Manado culinary delights with a minimum 3-Star Hotel."
+          id: "Jelajahi keindahan bawah laut Taman Nasional Bunaken (sudah termasuk kapal boat PP ke pulau) dengan minimal Hotel Bintang 3.",
+          en: "Explore Bunaken National Park (round-trip boat to the island included) with a minimum 3-Star Hotel."
         },
         itinerary: [
           {
             judul: "Taman Laut Bunaken",
             kegiatan: {
-              id: "Pelabuhan Manado -> Boat ke Pulau Bunaken -> Snorkeling terumbu karang -> Kembali ke hotel.",
-              en: "Manado harbor -> Boat to Bunaken Island -> Coral reef snorkeling -> Return to hotel."
+              id: "Pelabuhan Manado -> Boat PP ke Pulau Bunaken -> Snorkeling terumbu karang -> Kembali ke hotel.",
+              en: "Manado harbor -> Round-trip boat to Bunaken Island -> Coral reef snorkeling -> Return to hotel."
             },
             foto: [{ label: "Bunaken", url: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=500&q=80" }]
           }
         ],
         include: {
-          id: ["Hotel bintang 3 + sarapan", "Transportasi AC & boat Bunaken PP", "Alat snorkeling & guide lokal"],
-          en: ["3-star hotel + breakfast", "AC transport & round-trip Bunaken boat", "Snorkeling gear & local guide"]
+          id: ["Kapal boat wisata Bunaken PP", "Alat snorkeling & guide lokal", "Hotel bintang 3 + sarapan", "Transportasi AC di Manado"],
+          en: ["Round-trip Bunaken tour boat", "Snorkeling gear & local guide", "3-star hotel + breakfast", "AC transport in Manado"]
         },
         exclude: {
           id: ["Tiket pesawat PP", "Makan di luar program", "Tip driver/guide (sukarela)"],
@@ -1545,11 +1674,11 @@
         isJava: false,
         durasiDefault: "4H3M",
         hargaAngka: 4850000,
-        kategori: { id: "Domestik • Wisata Bahari Premium", en: "Domestic • Premium Marine Tour" },
+        kategori: { id: "Domestik • Include Kapal Speedboat", en: "Domestic • Speedboat Included" },
         harga: { id: "Mulai Rp 4.850.000 / pax", en: "From IDR 4,850,000 / pax" },
         deskripsi: {
-          id: "Surga bahari di ujung timur Indonesia: Piaynemo, Wayag, Pasir Timbul, dan Desa Wisata Arborek dengan minimal Hotel / Resort Bintang 3.",
-          en: "Marine paradise in eastern Indonesia: Piaynemo, Wayag, Pasir Timbul, and Arborek Village with a minimum 3-Star Hotel / Resort."
+          id: "Surga bahari di ujung timur Indonesia: Piaynemo, Wayag, Pasir Timbul, dan Desa Wisata Arborek (sudah termasuk kapal speedboat antar-pulau).",
+          en: "Marine paradise in eastern Indonesia: Piaynemo, Wayag, Pasir Timbul, and Arborek Village (island-hopping speedboat included)."
         },
         itinerary: [
           {
@@ -1562,8 +1691,8 @@
           }
         ],
         include: {
-          id: ["Hotel / Resort bintang 3", "Speedboat wisata & alat snorkeling", "Makan sesuai program & dokumentasi"],
-          en: ["3-star Hotel / Resort", "Tour speedboat & snorkeling gear", "Scheduled meals & documentation"]
+          id: ["Kapal speedboat wisata antar-pulau", "Hotel / Resort bintang 3", "Alat snorkeling & dokumentasi", "Makan sesuai program"],
+          en: ["Island-hopping tour speedboat", "3-star Hotel / Resort", "Snorkeling gear & documentation", "Scheduled meals"]
         },
         exclude: {
           id: ["Tiket pesawat PP ke Sorong", "PIN Konservasi Raja Ampat", "Tip kru & pengeluaran pribadi"],
@@ -1588,10 +1717,10 @@
         },
         itinerary: [
           {
-            judul: "Kuala Lumpur - Twin Towers",
+            judul: "Kuala Lumpur - Genting Highlands",
             kegiatan: {
-              id: "Penjemputan Bandara KLIA -> Dataran Merdeka -> Foto di Petronas Twin Towers -> Check-in hotel.",
-              en: "KLIA Airport pickup -> Merdeka Square -> Petronas Twin Towers photo stop -> Hotel check-in."
+              id: "Dataran Merdeka -> Petronas Twin Towers -> Batu Caves -> Cable Car Genting Highlands.",
+              en: "Merdeka Square -> Petronas Twin Towers -> Batu Caves -> Genting Highlands Cable Car."
             },
             foto: [{ label: "Kuala Lumpur", url: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=500&q=80" }]
           }
@@ -1615,25 +1744,25 @@
         isJava: false,
         durasiDefault: "4H3M",
         hargaAngka: 4450000,
-        kategori: { id: "Internasional • Alam & Budaya", en: "International • Nature & Culture" },
+        kategori: { id: "Internasional • Include Kapal Cruise", en: "International • Cruise Ship Included" },
         harga: { id: "Mulai Rp 4.450.000 / pax", en: "From IDR 4,450,000 / pax" },
         deskripsi: {
-          id: "Jelajahi keindahan Hanoi Old Quarter, berlayar di Ha Long Bay, dan pesona alam Vietnam dengan minimal Hotel Bintang 3.",
-          en: "Explore Hanoi Old Quarter, cruise through Ha Long Bay, and discover Vietnam's scenic beauty with a minimum 3-Star Hotel."
+          id: "Jelajahi Hanoi Old Quarter dan berlayar di Ha Long Bay (sudah termasuk kapal cruise) dengan minimal Hotel Bintang 3.",
+          en: "Explore Hanoi Old Quarter and cruise Ha Long Bay (cruise ship included) with a minimum 3-Star Hotel."
         },
         itinerary: [
           {
             judul: "Ha Long Bay Cruise",
             kegiatan: {
-              id: "Perjalanan ke Ha Long Bay -> Berlayar menyusuri pulau kapur & goa -> Kembali ke Hanoi.",
+              id: "Perjalanan ke Ha Long Bay -> Berlayar dengan kapal cruise menyusuri pulau kapur & goa -> Kembali ke Hanoi.",
               en: "Transfer to Ha Long Bay -> Cruise through limestone islands & caves -> Return to Hanoi."
             },
             foto: [{ label: "Ha Long Bay", url: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=500&q=80" }]
           }
         ],
         include: {
-          id: ["Hotel bintang 3 + sarapan", "Transportasi AC + local guide", "Tiket cruise Ha Long Bay", "Tiket masuk objek wisata"],
-          en: ["3-star hotel + breakfast", "AC transport + local guide", "Ha Long Bay cruise ticket", "Entrance tickets to attractions"]
+          id: ["Kapal cruise Ha Long Bay", "Hotel bintang 3 + sarapan", "Transportasi AC + local guide", "Tiket masuk objek wisata"],
+          en: ["Ha Long Bay cruise ship", "3-star hotel + breakfast", "AC transport + local guide", "Entrance tickets to attractions"]
         },
         exclude: {
           id: ["Tiket pesawat PP", "Makan di luar program", "Tip guide & pengeluaran pribadi"],
@@ -1650,25 +1779,25 @@
         isJava: false,
         durasiDefault: "4H3M",
         hargaAngka: 3850000,
-        kategori: { id: "Internasional • City Tour & Kuliner", en: "International • City & Culinary Tour" },
+        kategori: { id: "Internasional • Include Boat Chao Phraya", en: "International • Boat Included" },
         harga: { id: "Mulai Rp 3.850.000 / pax", en: "From IDR 3,850,000 / pax" },
         deskripsi: {
-          id: "Wisata seru di Bangkok, menyusuri Sungai Chao Phraya ke Wat Arun, Pattaya / Phuket, serta surga belanja dengan minimal Hotel Bintang 3.",
-          en: "Fun getaway in Bangkok, cruising Chao Phraya River to Wat Arun, Pattaya / Phuket, and shopping hubs with a minimum 3-Star Hotel."
+          id: "Wisata seru di Bangkok, menyusuri Sungai Chao Phraya ke Wat Arun (sudah termasuk kapal boat), serta Pattaya / Phuket dengan minimal Hotel Bintang 3.",
+          en: "Fun getaway in Bangkok, cruising Chao Phraya River to Wat Arun (boat included), and Pattaya / Phuket with a minimum 3-Star Hotel."
         },
         itinerary: [
           {
             judul: "Bangkok - Wat Arun",
             kegiatan: {
-              id: "Penjemputan Bandara -> Chao Phraya River -> Wat Arun -> Wisata kuliner & belanja Pratunam.",
-              en: "Airport pickup -> Chao Phraya River -> Wat Arun -> Pratunam food & shopping tour."
+              id: "Penjemputan Bandara -> Naik boat Chao Phraya River -> Wat Arun -> Belanja Pratunam.",
+              en: "Airport pickup -> Chao Phraya River boat -> Wat Arun -> Pratunam shopping tour."
             },
             foto: [{ label: "Wat Arun, Bangkok", url: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=500&q=80" }]
           }
         ],
         include: {
-          id: ["Hotel bintang 3 + sarapan", "Transportasi AC + local guide", "Tiket boat Chao Phraya", "Tiket masuk objek wisata"],
-          en: ["3-star hotel + breakfast", "AC transport + local guide", "Chao Phraya boat ticket", "Entrance tickets to attractions"]
+          id: ["Kapal boat Sungai Chao Phraya", "Hotel bintang 3 + sarapan", "Transportasi AC + local guide", "Tiket masuk objek wisata"],
+          en: ["Chao Phraya River boat", "3-star hotel + breakfast", "AC transport + local guide", "Entrance tickets to attractions"]
         },
         exclude: {
           id: ["Tiket pesawat PP", "Makan di luar program", "Tip guide & pengeluaran pribadi"],
@@ -1693,10 +1822,10 @@
         },
         itinerary: [
           {
-            judul: "Merlion Park - Marina Bay",
+            judul: "Merlion Park - Marina Bay - Sentosa",
             kegiatan: {
-              id: "Penjemputan Bandara Changi -> Jewel Changi -> Merlion Park -> Marina Bay Sands.",
-              en: "Changi Airport pickup -> Jewel Changi -> Merlion Park -> Marina Bay Sands."
+              id: "Jewel Changi -> Merlion Park -> Marina Bay Sands -> Gardens by the Bay -> Sentosa.",
+              en: "Jewel Changi -> Merlion Park -> Marina Bay Sands -> Gardens by the Bay -> Sentosa."
             },
             foto: [{ label: "Marina Bay Sands", url: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=500&q=80" }]
           }
@@ -1713,6 +1842,286 @@
           { id: "sg-pesawat", nama: { id: "Tiket pesawat", en: "Flight tickets" }, opsi: opsiPesawat },
           { id: "sg-makan", nama: { id: "Makan di luar program", en: "Additional meals" }, opsi: opsiMakan },
           { id: "sg-tip", nama: { id: "Tip guide", en: "Guide tip" } }
+        ]
+      },
+      japan: {
+        nama: "Explore Jepang",
+        isJava: false,
+        durasiDefault: "5H4M",
+        hargaAngka: 12500000,
+        kategori: { id: "Internasional • Asia Timur", en: "International • East Asia" },
+        harga: { id: "Mulai Rp 12.500.000 / pax", en: "From IDR 12,500,000 / pax" },
+        deskripsi: {
+          id: "Jelajahi perpaduan budaya tradisional dan kota modern di Tokyo, Kyoto, dan Osaka dengan minimal Hotel Bintang 3.",
+          en: "Explore the blend of traditional culture and modern cities in Tokyo, Kyoto, and Osaka with a minimum 3-Star Hotel."
+        },
+        itinerary: [
+          {
+            judul: "Tokyo - Kyoto - Osaka",
+            kegiatan: {
+              id: "Shibuya & Asakusa -> Fushimi Inari Kyoto -> Dotonbori Osaka.",
+              en: "Shibuya & Asakusa -> Fushimi Inari Kyoto -> Dotonbori Osaka."
+            },
+            foto: [{ label: "Kyoto, Japan", url: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=500&q=80" }]
+          }
+        ],
+        include: {
+          id: ["Hotel bintang 3 + sarapan", "Transportasi umum/private + tour leader", "Tiket masuk objek wisata utama"],
+          en: ["3-star hotel + breakfast", "Transit/private transport + tour leader", "Main attraction entrance tickets"]
+        },
+        exclude: {
+          id: ["Tiket pesawat PP & Visa Jepang", "Makan di luar program", "Tip guide & pengeluaran pribadi"],
+          en: ["Round-trip flights & Japan Visa", "Meals outside itinerary", "Guide tips & personal expenses"]
+        },
+        addons: [
+          { id: "jp-pesawat", nama: { id: "Tiket pesawat", en: "Flight tickets" }, opsi: opsiPesawat },
+          { id: "jp-makan", nama: { id: "Makan di luar program", en: "Additional meals" }, opsi: opsiMakan },
+          { id: "jp-tip", nama: { id: "Tip guide", en: "Guide tip" } }
+        ]
+      },
+      korea: {
+        nama: "Explore Korea Selatan",
+        isJava: false,
+        durasiDefault: "5H4M",
+        hargaAngka: 10900000,
+        kategori: { id: "Internasional • Asia Timur", en: "International • East Asia" },
+        harga: { id: "Mulai Rp 10.900.000 / pax", en: "From IDR 10,900,000 / pax" },
+        deskripsi: {
+          id: "Nikmati keseruan liburan di Seoul, Gyeongbokgung Palace, Myeongdong, dan Nami Island dengan minimal Hotel Bintang 3.",
+          en: "Enjoy Seoul, Gyeongbokgung Palace, Myeongdong, and Nami Island with a minimum 3-Star Hotel."
+        },
+        itinerary: [
+          {
+            judul: "Seoul - Nami Island",
+            kegiatan: {
+              id: "Istana Gyeongbokgung -> Nami Island -> Belanja & kuliner Myeongdong.",
+              en: "Gyeongbokgung Palace -> Nami Island -> Shopping & street food at Myeongdong."
+            },
+            foto: [{ label: "Seoul, Korea", url: "https://images.unsplash.com/photo-1517154421773-0529f29ea451?auto=format&fit=crop&w=500&q=80" }]
+          }
+        ],
+        include: {
+          id: ["Hotel bintang 3 + sarapan", "Transportasi AC + local guide", "Tiket ferry Nami Island PP"],
+          en: ["3-star hotel + breakfast", "AC transport + local guide", "Round-trip Nami Island ferry"]
+        },
+        exclude: {
+          id: ["Tiket pesawat PP & Visa Korea", "Makan di luar program", "Tip guide & pengeluaran pribadi"],
+          en: ["Round-trip flights & Korea Visa", "Meals outside itinerary", "Guide tips & personal expenses"]
+        },
+        addons: [
+          { id: "kr-pesawat", nama: { id: "Tiket pesawat", en: "Flight tickets" }, opsi: opsiPesawat },
+          { id: "kr-makan", nama: { id: "Makan di luar program", en: "Additional meals" }, opsi: opsiMakan },
+          { id: "kr-tip", nama: { id: "Tip guide", en: "Guide tip" } }
+        ]
+      },
+      taiwan: {
+        nama: "Explore Taiwan",
+        isJava: false,
+        durasiDefault: "4H3M",
+        hargaAngka: 6950000,
+        kategori: { id: "Internasional • Asia Timur", en: "International • East Asia" },
+        harga: { id: "Mulai Rp 6.950.000 / pax", en: "From IDR 6,950,000 / pax" },
+        deskripsi: {
+          id: "Wisata ramah anggaran di Taipei 101, Jiufen Old Street, lampion Shifen, dan pasar malam Taiwan dengan minimal Hotel Bintang 3.",
+          en: "Budget-friendly tour to Taipei 101, Jiufen Old Street, Shifen lanterns, and night markets with a minimum 3-Star Hotel."
+        },
+        itinerary: [
+          {
+            judul: "Taipei - Jiufen - Shifen",
+            kegiatan: {
+              id: "Taipei 101 -> Jiufen Old Street -> Lepas lampion Shifen -> Night Market.",
+              en: "Taipei 101 -> Jiufen Old Street -> Shifen lanterns -> Night Market."
+            },
+            foto: [{ label: "Taipei, Taiwan", url: "https://images.unsplash.com/photo-1508248467877-aec1b08de376?auto=format&fit=crop&w=500&q=80" }]
+          }
+        ],
+        include: {
+          id: ["Hotel bintang 3 + sarapan", "Transportasi AC + local guide", "Tiket masuk objek wisata"],
+          en: ["3-star hotel + breakfast", "AC transport + local guide", "Entrance tickets to attractions"]
+        },
+        exclude: {
+          id: ["Tiket pesawat PP", "Makan di luar program", "Tip guide & pengeluaran pribadi"],
+          en: ["Round-trip flight tickets", "Meals outside itinerary", "Guide tips & personal expenses"]
+        },
+        addons: [
+          { id: "tw-pesawat", nama: { id: "Tiket pesawat", en: "Flight tickets" }, opsi: opsiPesawat },
+          { id: "tw-makan", nama: { id: "Makan di luar program", en: "Additional meals" }, opsi: opsiMakan },
+          { id: "tw-tip", nama: { id: "Tip guide", en: "Guide tip" } }
+        ]
+      },
+      philippines: {
+        nama: "Explore Filipina",
+        isJava: false,
+        durasiDefault: "4H3M",
+        hargaAngka: 4850000,
+        kategori: { id: "Internasional • Include Boat Island Hopping", en: "International • Island Hopping Boat Included" },
+        harga: { id: "Mulai Rp 4.850.000 / pax", en: "From IDR 4,850,000 / pax" },
+        deskripsi: {
+          id: "Nikmati pantai pasir putih Boracay / Palawan (sudah termasuk kapal boat island hopping) dengan minimal Hotel Bintang 3.",
+          en: "Enjoy the white-sand beaches of Boracay / Palawan (island-hopping boat included) with a minimum 3-Star Hotel."
+        },
+        itinerary: [
+          {
+            judul: "Island Hopping Boracay / Palawan",
+            kegiatan: {
+              id: "Perjalanan boat antar-pulau -> Snorkeling laguna kristal -> Sunset pantai.",
+              en: "Island-hopping boat -> Crystal lagoon snorkeling -> Beach sunset."
+            },
+            foto: [{ label: "Palawan, Philippines", url: "https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=500&q=80" }]
+          }
+        ],
+        include: {
+          id: ["Kapal boat island hopping PP", "Alat snorkeling & pelampung", "Hotel bintang 3 + sarapan", "Transportasi bandara - hotel"],
+          en: ["Round-trip island-hopping boat", "Snorkeling gear & life vest", "3-star hotel + breakfast", "Airport - hotel transfer"]
+        },
+        exclude: {
+          id: ["Tiket pesawat PP", "Makan di luar program", "Tip guide & pengeluaran pribadi"],
+          en: ["Round-trip flight tickets", "Meals outside itinerary", "Guide tips & personal expenses"]
+        },
+        addons: [
+          { id: "ph-pesawat", nama: { id: "Tiket pesawat", en: "Flight tickets" }, opsi: opsiPesawat },
+          { id: "ph-makan", nama: { id: "Makan di luar program", en: "Additional meals" }, opsi: opsiMakan },
+          { id: "ph-tip", nama: { id: "Tip guide", en: "Guide tip" } }
+        ]
+      },
+      cambodia: {
+        nama: "Explore Kamboja",
+        isJava: false,
+        durasiDefault: "4H3M",
+        hargaAngka: 4150000,
+        kategori: { id: "Internasional • Sejarah & Budaya", en: "International • History & Culture" },
+        harga: { id: "Mulai Rp 4.150.000 / pax", en: "From IDR 4,150,000 / pax" },
+        deskripsi: {
+          id: "Wisata sejarah terjangkau ke Siem Reap, Angkor Wat, Ta Prohm, dan Pub Street dengan minimal Hotel Bintang 3.",
+          en: "Affordable heritage tour to Siem Reap, Angkor Wat, Ta Prohm, and Pub Street with a minimum 3-Star Hotel."
+        },
+        itinerary: [
+          {
+            judul: "Siem Reap - Angkor Wat",
+            kegiatan: {
+              id: "Sunrise Angkor Wat -> Ta Prohm -> Angkor Thom -> Wisata malam Pub Street.",
+              en: "Angkor Wat sunrise -> Ta Prohm -> Angkor Thom -> Pub Street night walk."
+            },
+            foto: [{ label: "Angkor Wat", url: "https://images.unsplash.com/photo-1540611025311-01df3cef54b5?auto=format&fit=crop&w=500&q=80" }]
+          }
+        ],
+        include: {
+          id: ["Hotel bintang 3 + sarapan", "Transportasi AC + local guide", "Tiket masuk kawasan Angkor"],
+          en: ["3-star hotel + breakfast", "AC transport + local guide", "Angkor archaeological pass"]
+        },
+        exclude: {
+          id: ["Tiket pesawat PP", "Makan di luar program", "Tip guide & pengeluaran pribadi"],
+          en: ["Round-trip flight tickets", "Meals outside itinerary", "Guide tips & personal expenses"]
+        },
+        addons: [
+          { id: "kh-pesawat", nama: { id: "Tiket pesawat", en: "Flight tickets" }, opsi: opsiPesawat },
+          { id: "kh-makan", nama: { id: "Makan di luar program", en: "Additional meals" }, opsi: opsiMakan },
+          { id: "kh-tip", nama: { id: "Tip guide", en: "Guide tip" } }
+        ]
+      },
+      turkey: {
+        nama: "Explore Turki",
+        isJava: false,
+        durasiDefault: "5H4M",
+        hargaAngka: 13900000,
+        kategori: { id: "Internasional • Eurasia", en: "International • Eurasia" },
+        harga: { id: "Mulai Rp 13.900.000 / pax", en: "From IDR 13,900,000 / pax" },
+        deskripsi: {
+          id: "Saksikan keindahan Istanbul, Hagia Sophia, Bosphorus Cruise, dan Cappadocia dengan minimal Hotel Bintang 3.",
+          en: "Witness Istanbul, Hagia Sophia, Bosphorus Cruise, and Cappadocia with a minimum 3-Star Hotel."
+        },
+        itinerary: [
+          {
+            judul: "Istanbul - Cappadocia",
+            kegiatan: {
+              id: "Hagia Sophia & Blue Mosque -> Bosphorus Cruise -> Panorama balon udara Cappadocia.",
+              en: "Hagia Sophia & Blue Mosque -> Bosphorus Cruise -> Cappadocia hot air balloon view."
+            },
+            foto: [{ label: "Cappadocia, Turkey", url: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=500&q=80" }]
+          }
+        ],
+        include: {
+          id: ["Kapal Bosphorus Cruise", "Hotel bintang 3 + sarapan", "Transportasi AC + local guide", "Tiket masuk objek wisata"],
+          en: ["Bosphorus Cruise boat", "3-star hotel + breakfast", "AC transport + local guide", "Entrance tickets to attractions"]
+        },
+        exclude: {
+          id: ["Tiket pesawat PP", "Naik balon udara (opsional)", "Tip guide & pengeluaran pribadi"],
+          en: ["Round-trip flight tickets", "Hot air balloon ride (optional)", "Guide tips & personal expenses"]
+        },
+        addons: [
+          { id: "tr-pesawat", nama: { id: "Tiket pesawat", en: "Flight tickets" }, opsi: opsiPesawat },
+          { id: "tr-balon", nama: { id: "Naik Balon Udara Cappadocia", en: "Cappadocia Hot Air Balloon" } },
+          { id: "tr-tip", nama: { id: "Tip guide", en: "Guide tip" } }
+        ]
+      },
+      dubai: {
+        nama: "Explore Dubai",
+        isJava: false,
+        durasiDefault: "5H4M",
+        hargaAngka: 14500000,
+        kategori: { id: "Internasional • Timur Tengah", en: "International • Middle East" },
+        harga: { id: "Mulai Rp 14.500.000 / pax", en: "From IDR 14,500,000 / pax" },
+        deskripsi: {
+          id: "Nikmati kemewahan Burj Khalifa, Dubai Mall, Palm Jumeirah, dan petualangan Desert Safari dengan minimal Hotel Bintang 3.",
+          en: "Experience Burj Khalifa, Dubai Mall, Palm Jumeirah, and Desert Safari adventure with a minimum 3-Star Hotel."
+        },
+        itinerary: [
+          {
+            judul: "Dubai City - Desert Safari",
+            kegiatan: {
+              id: "Burj Khalifa & Dubai Mall -> Palm Jumeirah -> Desert Safari & BBQ Dinner.",
+              en: "Burj Khalifa & Dubai Mall -> Palm Jumeirah -> Desert Safari & BBQ Dinner."
+            },
+            foto: [{ label: "Dubai Skyline", url: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=500&q=80" }]
+          }
+        ],
+        include: {
+          id: ["Hotel bintang 3 + sarapan", "Transportasi AC + Desert Safari 4x4", "Local guide berpengalaman"],
+          en: ["3-star hotel + breakfast", "AC transport + 4x4 Desert Safari", "Experienced local guide"]
+        },
+        exclude: {
+          id: ["Tiket pesawat PP & Visa UEA", "Makan di luar program", "Tip guide & pengeluaran pribadi"],
+          en: ["Round-trip flights & UAE Visa", "Meals outside itinerary", "Guide tips & personal expenses"]
+        },
+        addons: [
+          { id: "ae-pesawat", nama: { id: "Tiket pesawat", en: "Flight tickets" }, opsi: opsiPesawat },
+          { id: "ae-makan", nama: { id: "Makan di luar program", en: "Additional meals" }, opsi: opsiMakan },
+          { id: "ae-tip", nama: { id: "Tip guide", en: "Guide tip" } }
+        ]
+      },
+      australia: {
+        nama: "Explore Australia",
+        isJava: false,
+        durasiDefault: "5H4M",
+        hargaAngka: 15800000,
+        kategori: { id: "Internasional • Australia", en: "International • Australia" },
+        harga: { id: "Mulai Rp 15.800.000 / pax", en: "From IDR 15,800,000 / pax" },
+        deskripsi: {
+          id: "Liburan keluarga ke Sydney Opera House, Harbour Bridge, Melbourne, dan Great Ocean Road dengan minimal Hotel Bintang 3.",
+          en: "Family holiday to Sydney Opera House, Harbour Bridge, Melbourne, and Great Ocean Road with a minimum 3-Star Hotel."
+        },
+        itinerary: [
+          {
+            judul: "Sydney - Melbourne",
+            kegiatan: {
+              id: "Sydney Opera House -> Harbour Bridge -> Melbourne City -> Great Ocean Road.",
+              en: "Sydney Opera House -> Harbour Bridge -> Melbourne City -> Great Ocean Road."
+            },
+            foto: [{ label: "Sydney, Australia", url: "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=500&q=80" }]
+          }
+        ],
+        include: {
+          id: ["Hotel bintang 3 + sarapan", "Transportasi AC + local guide", "Tiket masuk objek wisata utama"],
+          en: ["3-star hotel + breakfast", "AC transport + local guide", "Main attraction entrance tickets"]
+        },
+        exclude: {
+          id: ["Tiket pesawat PP & Visa Australia", "Makan di luar program", "Tip guide & pengeluaran pribadi"],
+          en: ["Round-trip flights & Australia Visa", "Meals outside itinerary", "Guide tips & personal expenses"]
+        },
+        addons: [
+          { id: "au-pesawat", nama: { id: "Tiket pesawat", en: "Flight tickets" }, opsi: opsiPesawat },
+          { id: "au-makan", nama: { id: "Makan di luar program", en: "Additional meals" }, opsi: opsiMakan },
+          { id: "au-tip", nama: { id: "Tip guide", en: "Guide tip" } }
         ]
       }
     };
@@ -1885,7 +2294,7 @@
       }
       if (paketAktif.isJava) {
         const tr = document.getElementById("pilihanTransport").value;
-        info.push((currentLang === "en" ? "Transport: " : "Transport: ") + tr);
+        info.push("Transport: " + tr);
       }
       if (hotelTerpilih !== "Hotel Bintang 3 (Default)") {
         info.push("Upgrade: " + hotelTerpilih);
