@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travelora - Menjelajah Dunia, Merajut Cerita</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { color: #333; line-height: 1.6; background: #fafbfc; }
+
+    /* Header & Logo */
+    header {
+      background: #ffffff;
+      color: #0a2e5c;
+      padding: 0.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      height: 60px;
+      overflow: hidden;
+    }
+    .brand img {
+      height: 130px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+    nav a {
+      color: #0a2e5c;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: #f28c1b; }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(rgba(10, 46, 92, 0.65), rgba(10, 46, 92, 0.65)),
+                  url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80') center/cover;
+      color: #fff; text-align: center; padding: 6.5rem 1.5rem;
+    }
+    .hero h2 { font-size: 2.6rem; margin-bottom: 0.75rem; letter-spacing: -0.5px; }
+    .hero .tagline { font-size: 1.25rem; font-weight: 500; color: #ffd19c; margin-bottom: 0.8rem; }
+    .hero p.sub { max-width: 600px; margin: 0 auto; font-size: 1rem; color: #f1f5f9; }
+
+    /* Buttons */
+    .btn {
+      display: inline-block; background: #f28c1b; color: #fff;
+      padding: 0.7rem 1.2rem; border-radius: 6px; text-decoration: none;
+      font-weight: 600; border: none; cursor: pointer; font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #d97706; }
+    .btn-secondary { background: #fff; color: #0a2e5c; border: 1.5px solid #0a2e5c; }
+    .btn-secondary:hover { background: #eef4f9; }
+    .hero .btn { margin-top: 1.6rem; padding: 0.85rem 2rem; font-size: 1rem; }
+
+    section { padding: 4rem 5%; }
+    .section-title { text-align: center; margin-bottom: 2.5rem; font-size: 1.9rem; color: #0a2e5c; }
+
+    /* Tentang / Makna Travelora */
+    .about-section { background: #ffffff; border-bottom: 1px solid #e2e8f0; text-align: center; }
+    .about-box { max-width: 820px; margin: 0 auto; }
+    .about-box p { font-size: 1.08rem; color: #475569; margin-bottom: 1.2rem; line-height: 1.8; }
+    .about-quote {
+      font-size: 1.2rem; font-weight: 600; color: #0a2e5c;
+      background: #f4f8fb; border-left: 4px solid #f28c1b;
+      padding: 1.2rem 1.5rem; border-radius: 0 8px 8px 0;
+      margin-top: 1.5rem; display: inline-block;
+    }
+    .about-address {
+      margin-top: 1.5rem; padding: 1rem 1.4rem;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+      font-size: 0.95rem; color: #334155; display: inline-block; text-align: center;
+    }
+    .about-address strong { color: #0a2e5c; display: block; margin-bottom: 0.25rem; }
+    .founders-section { margin-top: 3rem; }
+    .founders-title { font-size: 1.4rem; color: #0a2e5c; margin-bottom: 1.5rem; }
+    .founders-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.8rem; max-width: 820px; margin: 0 auto;
+    }
+    .founder-card {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 1.5rem 1rem; text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .founder-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+    .founder-card img {
+      width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
+      border: 3px solid #f28c1b; margin-bottom: 1rem;
+    }
+    .founder-card h4 { color: #0a2e5c; font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .founder-card span { font-size: 0.85rem; color: #64748b; font-weight: 500; }
+
+    /* Paket Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; }
+    .card {
+      border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06); background: #fff; display: flex; flex-direction: column;
+    }
+    .card img { width: 100%; height: 210px; object-fit: cover; }
+    .card-body { padding: 1.4rem; display: flex; flex-direction: column; flex: 1; }
+    .card-body h3 { margin-bottom: 0.5rem; color: #0a2e5c; font-size: 1.2rem; }
+    .card-body p.desc { color: #555; font-size: 0.95rem; flex: 1; }
+    .price { font-size: 1.25rem; font-weight: bold; color: #f28c1b; margin: 1rem 0; }
+    .price small { font-size: 0.82rem; font-weight: 500; color: #64748b; display: block; margin-top: 0.15rem; }
+    .card-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .card-actions .btn { flex: 1; text-align: center; }
+
+    /* Section Kenapa Harus Travelora */
+    .why-section {
+      background: linear-gradient(135deg, #0a1f3d 0%, #0f2e59 100%);
+      color: #ffffff; padding: 5rem 5%;
+    }
+    .why-container { max-width: 1100px; margin: 0 auto; }
+    .why-title { text-align: center; font-size: 2.2rem; font-weight: 700; margin-bottom: 0.6rem; color: #ffffff; }
+    .why-subtitle { text-align: center; font-size: 1.05rem; color: #cbd5e1; margin-bottom: 3rem; }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+    .why-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px; padding: 2rem 1.5rem;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .why-item:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+    .why-icon-box {
+      width: 60px; height: 60px; border-radius: 14px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem;
+    }
+    .why-icon {
+      width: 28px; height: 28px; stroke: #f59e0b; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .why-item h3 { font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 0.5rem; }
+    .why-item p { font-size: 0.93rem; color: #cbd5e1; line-height: 1.6; }
+
+    /* Footer */
+    footer { background: #0a2e5c; color: #ffffff; text-align: center; padding: 2.5rem 1.5rem; }
+    footer a { color: #ffd19c; text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Modal Popup */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.65); z-index: 9999;
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-content {
+      background: #ffffff; border-radius: 12px; width: 100%; max-width: 740px;
+      max-height: 90vh; overflow-y: auto; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-header {
+      position: sticky; top: 0; background: #0a2e5c; color: #fff;
+      padding: 1.2rem 1.5rem; display: flex; justify-content: space-between; align-items: center;
+      z-index: 10;
+    }
+    .close-btn { background: none; border: none; color: #fff; font-size: 1.8rem; cursor: pointer; line-height: 1; }
+    .modal-body { padding: 1.5rem; }
+    .badge {
+      display: inline-block; background: #e8f1f8; color: #0a2e5c;
+      font-size: 0.82rem; font-weight: 600; padding: 0.3rem 0.7rem; border-radius: 20px; margin-bottom: 0.8rem;
+    }
+    .modal-price { font-size: 1.4rem; font-weight: bold; color: #f28c1b; margin-bottom: 1rem; }
+    .modal-section { margin-top: 1.6rem; }
+    .modal-section h4 { color: #0a2e5c; margin-bottom: 0.8rem; border-bottom: 2px solid #eef4f9; padding-bottom: 0.3rem; }
+    .modal-section ul { padding-left: 1.2rem; }
+    .modal-section li { margin-bottom: 0.45rem; font-size: 0.95rem; color: #444; }
+    .itinerary-card {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #0a2e5c;
+      border-radius: 8px; padding: 1rem; margin-bottom: 1rem;
+    }
+    .itinerary-card h5 { color: #0a2e5c; font-size: 1rem; margin-bottom: 0.35rem; }
+    .itinerary-card p { font-size: 0.92rem; color: #444; margin-bottom: 0.8rem; }
+
+    /* Gallery Objek Wisata - Ukuran Seragam */
+    .itinerary-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    .gallery-item {
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-caption {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+      padding: 0.45rem;
+      text-align: center;
+    }
+
+    .inc-exc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.4rem; }
+    .modal-footer {
+      padding: 1rem 1.5rem; border-top: 1px solid #e2e8f0;
+      display: flex; justify-content: flex-end; gap: 0.8rem; background: #f8fafc;
+      position: sticky; bottom: 0;
+    }
+
+    /* Styling Form Konfirmasi Booking */
+    .booking-summary {
+      background: #f4f8fb;
+      border: 1px solid #d9e6f2;
+      border-left: 4px solid #f28c1b;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.4rem;
+    }
+    .booking-summary h4 { color: #0a2e5c; margin-bottom: 0.25rem; font-size: 1.05rem; }
+    .booking-summary .summary-total { font-size: 1.25rem; font-weight: 700; color: #f28c1b; margin-top: 0.4rem; }
+    .summary-breakdown { font-size: 0.85rem; color: #475569; margin-top: 0.25rem; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group { display: flex; flex-direction: column; margin-bottom: 0.5rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #0a2e5c;
+      margin-bottom: 0.35rem;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      padding: 0.65rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      color: #333;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: #0a2e5c;
+      box-shadow: 0 0 0 2px rgba(10, 46, 92, 0.1);
+    }
+
+    /* Styling Custom Add-on (Upgrade Exclude ke Include) */
+    .addon-box {
+      background: #fff8f1;
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 0.8rem 0 1.1rem;
+    }
+    .addon-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0a2e5c;
+      margin-bottom: 0.25rem;
+    }
+    .addon-subtitle {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin-bottom: 0.8rem;
+    }
+    .addon-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.55rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .addon-item:last-child { margin-bottom: 0; }
+    .addon-item:hover { border-color: #f28c1b; background: #fffbf5; }
+    .addon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      cursor: pointer;
+    }
+    .addon-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: #334155;
+      font-weight: 500;
+    }
+    .addon-left input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #f28c1b;
+      cursor: pointer;
+    }
+    .addon-badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #0a2e5c;
+      background: #e8f1f8;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+    .addon-select-wrap {
+      margin-top: 0.6rem;
+      padding-left: 1.7rem;
+      display: none;
+    }
+    .addon-select-wrap.active {
+      display: block;
+    }
+    .addon-select {
+      width: 100%;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #0a2e5c;
+      background: #f8fafc;
+      outline: none;
+    }
+    .addon-select:focus {
+      border-color: #f28c1b;
+    }
+
+    .booking-note {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 0.6rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .why-grid { grid-template-columns: 1fr; }
+      .why-title { font-size: 1.75rem; }
+      .inc-exc-grid { grid-template-columns: 1fr; }
+      .itinerary-gallery { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .addon-row { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+      .addon-select-wrap { padding-left: 0; }
+      .hero h2 { font-size: 2rem; }
+      .brand img { height: 95px; }
+      nav a { margin-left: 0.9rem; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand">
+      <img src="images/Travelora Airway Logo.jpg" alt="Travelora Logo">
+    </a>
+    <nav>
+      <a href="#tentang">Tentang</a>
+      <a href="#paket">Paket Wisata</a>
+      <a href="#keunggulan">Keunggulan</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="tagline">Menjelajah Dunia, Merajut Cerita.</p>
+    <h2>Jelajahi Keindahan Nusantara Tanpa Ribet</h2>
+    <p class="sub">Open Trip &amp; Private Tour dengan fasilitas terbaik, pemandu berpengalaman, dan harga transparan.</p>
+    <a href="#paket" class="btn">Lihat Paket Pilihan</a>
+  </section>
+
+  <section id="tentang" class="about-section">
+    <div class="about-box">
+      <h2 class="section-title">Tentang Travelora</h2>
+      <p>
+        Travelora hadir sebagai teman perjalanan yang membawa setiap orang lebih dekat dengan keindahan Nusantara.
+        Kami percaya bahwa setiap sudut Indonesia memiliki cerita, setiap perjalanan memiliki makna, dan setiap
+        pengalaman layak menjadi kenangan.
+      </p>
+      <div class="about-quote">
+        &ldquo;Bukan sekadar perjalanan, melainkan cerita yang akan selalu dikenang.&rdquo;
+      </div>
+
+      <div>
+        <div class="about-address">
+          <strong>Alamat Kantor</strong>
+          Jl. H. Baping No.32, RT.2/RW.9, Ciracas, Kec. Ciracas, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13740
+        </div>
+      </div>
+
+      <div class="founders-section">
+        <h3 class="founders-title">Tim Founder</h3>
+        <div class="founders-grid">
+          <div class="founder-card">
+            <img src="images/narendra.jpg" alt="Narendra Muhammad Alden">
+            <h4>Narendra Muhammad Alden</h4>
+            <span>Founder</span>
+          </div>
+          <div class="founder-card">
+            <img src="images/nuzuly.jpg" alt="Muhammad Nuzuly">
+            <h4>Muhammad Nuzuly</h4>
+            <span>Founder</span>
+          </div>
+          <div class="founder-card">
+            <img src="images/Isa.jpg" alt="Isa Natawa">
+            <h4>Isa Natawa</h4>
+            <span>Founder</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="paket">
+    <h2 class="section-title">Paket Wisata Populer</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="images/ubud.jpg" alt="Explore Bali">
+        <div class="card-body">
+          <h3>Explore Bali</h3>
+          <p class="desc">Ubud, Kintamani, Nusa Penida, Hotel Bintang 3 &amp; Transport AC.</p>
+          <p class="price">Mulai Rp 1.850.000 / pax <small>Pilihan durasi tersedia saat pemesanan</small></p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-secondary" onclick="bukaDetail('bali')">Lihat Detail</button>
+            <button type="button" class="btn" onclick="langsungBooking('bali')">Pesan Sekarang</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=800&q=80" alt="Sailing Labuan Bajo">
+        <div class="card-body">
+          <h3>Sailing Labuan Bajo</h3>
+          <p class="desc">Pulau Padar, Pink Beach, Pulau Komodo, Kapal Phinisi AC.</p>
+          <p class="price">Mulai Rp 2.750.000 / pax <small>Pilihan durasi tersedia saat pemesanan</small></p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-secondary" onclick="bukaDetail('bajo')">Lihat Detail</button>
+            <button type="button" class="btn" onclick="langsungBooking('bajo')">Pesan Sekarang</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=800&q=80" alt="Sunrise Bromo & Malang">
+        <div class="card-body">
+          <h3>Sunrise Bromo &amp; Malang</h3>
+          <p class="desc">Jeep Bromo, Penanjakan, Kawah Bromo, Pasir Berbisik &amp; Wisata Apel.</p>
+          <p class="price">Mulai Rp 950.000 / pax <small>Pilihan durasi tersedia saat pemesanan</small></p>
+          <div class="card-actions">
+            <button type="button" class="btn btn-secondary" onclick="bukaDetail('bromo')">Lihat Detail</button>
+            <button type="button" class="btn" onclick="langsungBooking('bromo')">Pesan Sekarang</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="keunggulan" class="why-section">
+    <div class="why-container">
+      <h2 class="why-title">Kenapa Harus Travelora?</h2>
+      <p class="why-subtitle">Teman terbaik untuk setiap perjalanan Anda.</p>
+
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-icon-box">
+            <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <h3>Aman &amp; Terpercaya</h3>
+          <p>Kenyamanan dan kepercayaan menjadi prioritas utama kami.</p>
+        </div>
+
+        <div class="why-item">
+          <div class="why-icon-box">
+            <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+              <line x1="8" y1="2" x2="8" y2="18"/>
+              <line x1="16" y1="6" x2="16" y2="22"/>
+            </svg>
+          </div>
+          <h3>Pilihan Destinasi</h3>
+          <p>Banyak pilihan perjalanan menarik di seluruh Nusantara.</p>
+        </div>
+
+        <div class="why-item">
+          <div class="why-icon-box">
+            <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+              <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+            </svg>
+          </div>
+          <h3>Pelayanan Ramah</h3>
+          <p>Tim support siap membantu kebutuhan perjalanan Anda.</p>
+        </div>
+
+        <div class="why-item">
+          <div class="why-icon-box">
+            <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/>
+              <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+              <path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>
+            </svg>
+          </div>
+          <h3>Harga Bersahabat</h3>
+          <p>Pilihan paket transparan sesuai kebutuhan dan anggaran.</p>
+        </div>
+
+        <div class="why-item">
+          <div class="why-icon-box">
+            <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+              <path d="m9 16 2 2 4-4"/>
+            </svg>
+          </div>
+          <h3>Mudah &amp; Praktis</h3>
+          <p>Perencanaan perjalanan lebih sederhana dan tanpa ribet.</p>
+        </div>
+
+        <div class="why-item">
+          <div class="why-icon-box">
+            <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <h3>Kenangan Berharga</h3>
+          <p>Setiap perjalanan punya cerita tersendiri yang tak terlupakan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="kontak">
+    <p style="color: #ffd19c; font-weight: 600; font-size: 1.05rem; margin-bottom: 0.6rem;">
+      Travelora &mdash; Menjelajah Dunia, Merajut Cerita.
+    </p>
+    <p style="margin-bottom: 0.4rem;">
+      WhatsApp: <a href="https://wa.me/6281805440074" target="_blank">+62 818-0544-0074</a>
+      &nbsp;|&nbsp;
+      Email: <a href="mailto:travelora.idn@gmail.com">travelora.idn@gmail.com</a>
+    </p>
+    <p style="font-size: 0.9rem; color: #cbd5e1;">
+      &copy; 2026 Travelora. Jakarta Timur, Indonesia
+    </p>
+  </footer>
+
+  <!-- Popup Detail & Form Konfirmasi Booking -->
+  <div id="detailModal" class="modal-overlay" onclick="if(event.target.id==='detailModal') tutupDetail()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Nama Paket</h3>
+        <button type="button" class="close-btn" onclick="tutupDetail()" aria-label="Tutup">&times;</button>
+      </div>
+
+      <!-- STEP 1: Tampilan Detail Paket -->
+      <div id="stepDetail">
+        <div class="modal-body">
+          <span id="modalCategory" class="badge">Kategori</span>
+          <div id="modalPrice" class="modal-price">Rp 0</div>
+          <p id="modalDesc"></p>
+          <div class="modal-section">
+            <h4>Objek Wisata &amp; Dokumentasi</h4>
+            <div id="modalItinerary"></div>
+          </div>
+          <div class="inc-exc-grid">
+            <div class="modal-section" style="margin-top:0;"><h4>Include (Termasuk)</h4><ul id="modalInclude"></ul></div>
+            <div class="modal-section" style="margin-top:0;"><h4>Exclude (Tidak Termasuk)</h4><ul id="modalExclude"></ul></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="tutupDetail()">Tutup</button>
+          <button type="button" class="btn" onclick="tampilkanFormBooking()">Lanjut Booking</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Tampilan Form Pemesanan & Konfirmasi -->
+      <form id="stepBooking" style="display: none;" onsubmit="kirimBookingWA(event)">
+        <div class="modal-body">
+          <div class="booking-summary">
+            <h4 id="bookingPackageName">Nama Paket</h4>
+            <p id="bookingUnitPrice" style="font-size: 0.9rem; color: #475569;">Harga mulai dari: Rp 0 / pax</p>
+            <div id="bookingAddonSummary" class="summary-breakdown" style="display: none;"></div>
+            <div class="summary-total">Estimasi Paket Dasar: <span id="bookingTotal">Rp 0</span></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="namaPemesan">Nama Lengkap *</label>
+              <input type="text" id="namaPemesan" placeholder="Sesuai KTP / Passport" required>
+            </div>
+            <div class="form-group">
+              <label for="idIdentitas">No. KTP / Passport *</label>
+              <input type="text" id="idIdentitas" placeholder="Contoh: 3175xxxxxxxxxxxx" required>
+            </div>
+            <div class="form-group">
+              <label for="noWA">Nomor WhatsApp *</label>
+              <input type="tel" id="noWA" placeholder="Contoh: 081234567890" required>
+            </div>
+            <div class="form-group">
+              <label for="emailPemesan">Email *</label>
+              <input type="email" id="emailPemesan" placeholder="contoh@email.com" required>
+            </div>
+            <div class="form-group full">
+              <label for="durasiPaket">Pilih Durasi Paket *</label>
+              <select id="durasiPaket" onchange="hitungTglPulang(); hitungTotal();" required>
+                <option value="2H1M" data-hari="1">2H1M (2 Hari 1 Malam)</option>
+                <option value="3H2M" data-hari="2">3H2M (3 Hari 2 Malam)</option>
+                <option value="4H3M" data-hari="3">4H3M (4 Hari 3 Malam)</option>
+                <option value="5H4M" data-hari="4">5H4M (5 Hari 4 Malam)</option>
+                <option value="Custom" data-hari="0">Custom (Atur tanggal sendiri)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tglBerangkat">Tanggal Keberangkatan *</label>
+              <input type="date" id="tglBerangkat" onchange="hitungTglPulang()" required>
+            </div>
+            <div class="form-group">
+              <label for="tglPulang">Tanggal Kepulangan *</label>
+              <input type="date" id="tglPulang" required>
+            </div>
+            <div class="form-group full">
+              <label for="jumlahPax">Jumlah Peserta (Pax) *</label>
+              <input type="number" id="jumlahPax" min="1" max="50" value="1" oninput="hitungTotal()" required>
+            </div>
+          </div>
+
+          <!-- CUSTOM ADD-ON (UPGRADE EXCLUDE KE INCLUDE) -->
+          <div class="addon-box">
+            <div class="addon-title">Custom Tambahan (Upgrade Exclude ke Include)</div>
+            <div class="addon-subtitle">Centang jika ingin menambahkan layanan di bawah ini ke dalam paket. Biaya tambahan akan dikonfirmasi langsung oleh admin via WhatsApp.</div>
+            <div id="addonList"></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="alamatPemesan">Alamat Pemesan *</label>
+              <textarea id="alamatPemesan" rows="2" placeholder="Masukkan alamat lengkap sesuai domisili / KTP" required></textarea>
+            </div>
+            <div class="form-group full">
+              <label for="catatanKhusus">Catatan / Permintaan Khusus (Opsional)</label>
+              <textarea id="catatanKhusus" rows="2" placeholder="Contoh: request kamar twin bed, makanan halal, dll."></textarea>
+            </div>
+          </div>
+
+          <p class="booking-note">
+            *Setelah menekan <strong>Konfirmasi &amp; Kirim Booking</strong>, ID Booking akan dibuat otomatis dan pesanan Anda akan diteruskan ke WhatsApp Admin Travelora untuk konfirmasi ketersediaan &amp; total harga akhir sesuai durasi pilihan.
+          </p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="kembaliKeDetail()">Kembali</button>
+          <button type="submit" class="btn">Konfirmasi &amp; Kirim Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const nomorWA = "6281805440074";
+    let paketAktif = null;
+
+    const opsiPesawat = ["Berangkat saja", "Pulang saja", "PP (Pulang-Pergi)"];
+    const opsiMakan = ["Sarapan saja", "Makan siang & makan malam", "3x sehari (Fullboard)"];
+
+    const dataPaket = {
+      bali: {
+        nama: "Explore Bali",
+        durasiDefault: "3H2M",
+        kategori: "Wisata Budaya, Alam & Bahari",
+        hargaAngka: 1850000,
+        harga: "Mulai Rp 1.850.000 / pax",
+        deskripsi: "Paket liburan lengkap menikmati Ubud, Kintamani, dan Nusa Penida dengan hotel bintang 3. Durasi perjalanan fleksibel dapat dipilih saat pemesanan.",
+        itinerary: [
+          {
+            judul: "Ubud - Kintamani",
+            kegiatan: "Penjemputan Bandara -> Area Ubud -> Makan siang Kintamani -> Check-in hotel.",
+            foto: [
+              { label: "Ubud", url: "images/ubud.jpg" },
+              { label: "Kintamani", url: "images/kintamani.jpg" }
+            ]
+          },
+          {
+            judul: "Tour Nusa Penida",
+            kegiatan: "Fast boat dari Sanur -> Kelingking Beach, Broken Beach, Crystal Bay -> Kembali ke hotel.",
+            foto: [
+              { label: "Nusa Penida", url: "images/nusa penida.jpg" }
+            ]
+          },
+          {
+            judul: "Oleh-oleh & Kepulangan",
+            kegiatan: "Sarapan & check-out -> Belanja oleh-oleh -> Pengantaran ke Bandara Ngurah Rai.",
+            foto: [
+              { label: "Ubud & Bali", url: "images/ubud.jpg" }
+            ]
+          }
+        ],
+        include: ["Hotel bintang 3 + sarapan", "Transportasi AC + driver/guide", "Tiket fast boat PP Nusa Penida", "Tiket masuk objek wisata"],
+        exclude: ["Tiket pesawat PP", "Makan di luar program", "Tip driver/guide (sukarela)"],
+        addons: [
+          { id: "bali-pesawat", nama: "Tiket pesawat", opsi: opsiPesawat },
+          { id: "bali-makan", nama: "Makan di luar program", opsi: opsiMakan },
+          { id: "bali-tip", nama: "Tip driver / guide" }
+        ]
+      },
+      bajo: {
+        nama: "Sailing Labuan Bajo",
+        durasiDefault: "3H2M",
+        kategori: "Liveaboard / Wisata Bahari",
+        hargaAngka: 2750000,
+        harga: "Mulai Rp 2.750.000 / pax",
+        deskripsi: "Berlayar dan menginap di kapal Phinisi AC menyusuri Taman Nasional Komodo. Durasi perjalanan fleksibel dapat dipilih saat pemesanan.",
+        itinerary: [
+          {
+            judul: "Kelor - Manjarite - Kalong",
+            kegiatan: "Trekking Pulau Kelor -> Snorkeling Manjarite -> Sunset di Pulau Kalong.",
+            foto: [
+              { label: "Kapal Phinisi", url: "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=500&q=80" }
+            ]
+          },
+          {
+            judul: "Padar - Pink Beach - Komodo",
+            kegiatan: "Sunrise Pulau Padar -> Pink Beach -> Bertemu Komodo -> Manta Point.",
+            foto: [
+              { label: "Pulau Padar", url: "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=500&q=80" }
+            ]
+          }
+        ],
+        include: ["Kabin Phinisi AC", "Makan 3x sehari di kapal", "Alat snorkeling & dokumentasi"],
+        exclude: ["Tiket pesawat PP", "Tiket masuk TN Komodo", "Tip kru kapal"],
+        addons: [
+          { id: "bajo-pesawat", nama: "Tiket pesawat", opsi: opsiPesawat },
+          { id: "bajo-tnk", nama: "Tiket masuk TN Komodo" },
+          { id: "bajo-tip", nama: "Tip kru kapal" }
+        ]
+      },
+      bromo: {
+        nama: "Sunrise Bromo & Malang",
+        durasiDefault: "2H1M",
+        kategori: "Wisata Pegunungan",
+        hargaAngka: 950000,
+        harga: "Mulai Rp 950.000 / pax",
+        deskripsi: "Mengejar golden sunrise di Bromo naik Jeep 4x4 dan wisata petik apel di Malang. Durasi perjalanan fleksibel dapat dipilih saat pemesanan.",
+        itinerary: [
+          {
+            judul: "Malang - Bromo",
+            kegiatan: "Penjemputan Malang -> Wisata petik apel -> Menuju penginapan Bromo.",
+            foto: [
+              { label: "Petik Apel", url: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=500&q=80" }
+            ]
+          },
+          {
+            judul: "Sunrise Bromo - Pulang",
+            kegiatan: "Jeep 4x4 ke Penanjakan -> Kawah Bromo -> Pasir Berbisik -> Pulang ke Malang.",
+            foto: [
+              { label: "Sunrise Bromo", url: "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=500&q=80" }
+            ]
+          }
+        ],
+        include: ["Transportasi AC & Jeep 4x4", "Tiket masuk Bromo (WNI)", "Penginapan"],
+        exclude: ["Tiket kereta/pesawat PP", "Sewa jaket/kuda", "Makan di luar paket"],
+        addons: [
+          { id: "bromo-tiket", nama: "Tiket kereta / pesawat", opsi: opsiPesawat },
+          { id: "bromo-sewa", nama: "Sewa jaket / kuda" },
+          { id: "bromo-makan", nama: "Makan di luar paket", opsi: opsiMakan }
+        ]
+      }
+    };
+
+    function formatRupiah(angka) {
+      return "Rp " + angka.toLocaleString("id-ID");
+    }
+
+    function buatIdBooking() {
+      const now = new Date();
+      const tgl =
+        now.getFullYear().toString() +
+        String(now.getMonth() + 1).padStart(2, "0") +
+        String(now.getDate()).padStart(2, "0");
+      const acak = Math.floor(1000 + Math.random() * 9000);
+      return "TRV-" + tgl + "-" + acak;
+    }
+
+    function bukaDetail(kode) {
+      const p = dataPaket[kode];
+      if (!p) return;
+      paketAktif = p;
+
+      document.getElementById("modalTitle").textContent = p.nama;
+      document.getElementById("modalCategory").textContent = p.kategori;
+      document.getElementById("modalPrice").textContent = p.harga;
+      document.getElementById("modalDesc").textContent = p.deskripsi;
+      document.getElementById("modalItinerary").innerHTML = p.itinerary.map(item =>
+        '<div class="itinerary-card"><h5>' + item.judul + '</h5><p>' + item.kegiatan + '</p>' +
+        '<div class="itinerary-gallery">' + item.foto.map(f =>
+          '<div class="gallery-item"><img src="' + f.url + '" alt="' + f.label + '"><div class="gallery-caption">' + f.label + '</div></div>'
+        ).join("") + '</div></div>'
+      ).join("");
+      document.getElementById("modalInclude").innerHTML = p.include.map(i => "<li>" + i + "</li>").join("");
+      document.getElementById("modalExclude").innerHTML = p.exclude.map(e => "<li>" + e + "</li>").join("");
+
+      document.getElementById("stepDetail").style.display = "block";
+      document.getElementById("stepBooking").style.display = "none";
+      document.getElementById("detailModal").classList.add("active");
+    }
+
+    function langsungBooking(kode) {
+      bukaDetail(kode);
+      tampilkanFormBooking();
+    }
+
+    function tampilkanFormBooking() {
+      if (!paketAktif) return;
+      document.getElementById("modalTitle").textContent = "Form Pemesanan - " + paketAktif.nama;
+      document.getElementById("bookingPackageName").textContent = paketAktif.nama;
+      document.getElementById("bookingUnitPrice").textContent = "Harga mulai dari: " + formatRupiah(paketAktif.hargaAngka) + " / pax (durasi " + paketAktif.durasiDefault + ")";
+
+      document.getElementById("durasiPaket").value = paketAktif.durasiDefault || "3H2M";
+
+      const addonContainer = document.getElementById("addonList");
+      addonContainer.innerHTML = (paketAktif.addons || []).map(a => {
+        const selectHtml = a.opsi
+          ? '<div class="addon-select-wrap" id="wrap-' + a.id + '">' +
+              '<select class="addon-select" id="select-' + a.id + '">' +
+                a.opsi.map(o => '<option value="' + o + '">' + o + '</option>').join("") +
+              '</select>' +
+            '</div>'
+          : '';
+        return (
+          '<div class="addon-item">' +
+            '<label class="addon-row">' +
+              '<span class="addon-left">' +
+                '<input type="checkbox" class="addon-checkbox" data-id="' + a.id + '" data-nama="' + a.nama + '" onchange="toggleAddonOpsi(this)">' +
+                '<span>' + a.nama + '</span>' +
+              '</span>' +
+              '<span class="addon-badge">Konfirmasi via WA</span>' +
+            '</label>' +
+            selectHtml +
+          '</div>'
+        );
+      }).join("");
+
+      hitungTotal();
+      hitungTglPulang();
+      document.getElementById("stepDetail").style.display = "none";
+      document.getElementById("stepBooking").style.display = "block";
+    }
+
+    function toggleAddonOpsi(cb) {
+      const id = cb.getAttribute("data-id");
+      const wrap = document.getElementById("wrap-" + id);
+      if (wrap) {
+        if (cb.checked) {
+          wrap.classList.add("active");
+        } else {
+          wrap.classList.remove("active");
+        }
+      }
+      hitungTotal();
+    }
+
+    function kembaliKeDetail() {
+      if (!paketAktif) return;
+      document.getElementById("modalTitle").textContent = paketAktif.nama;
+      document.getElementById("stepBooking").style.display = "none";
+      document.getElementById("stepDetail").style.display = "block";
+    }
+
+    function hitungTotal() {
+      if (!paketAktif) return;
+      const pax = parseInt(document.getElementById("jumlahPax").value, 10) || 1;
+      const durasiTerpilih = document.getElementById("durasiPaket").value;
+      const totalDasar = paketAktif.hargaAngka * pax;
+      const jumlahAddon = document.querySelectorAll(".addon-checkbox:checked").length;
+
+      const info = [];
+      if (durasiTerpilih !== paketAktif.durasiDefault) {
+        info.push("Durasi " + durasiTerpilih + " (penyesuaian harga dikonfirmasi via WA)");
+      }
+      if (jumlahAddon > 0) {
+        info.push("+ " + jumlahAddon + " tambahan custom dipilih (harga dikonfirmasi via WA)");
+      }
+
+      const summaryEl = document.getElementById("bookingAddonSummary");
+      if (info.length > 0) {
+        summaryEl.style.display = "block";
+        summaryEl.textContent = info.join(" | ");
+      } else {
+        summaryEl.style.display = "none";
+      }
+
+      document.getElementById("bookingTotal").textContent = formatRupiah(totalDasar);
+    }
+
+    function hitungTglPulang() {
+      const tglInput = document.getElementById("tglBerangkat").value;
+      if (!tglInput) return;
+
+      const inputPulang = document.getElementById("tglPulang");
+      inputPulang.min = tglInput;
+
+      const selectDurasi = document.getElementById("durasiPaket");
+      const opsiAktif = selectDurasi.options[selectDurasi.selectedIndex];
+      const tambahHari = parseInt(opsiAktif.getAttribute("data-hari"), 10) || 0;
+
+      if (tambahHari === 0) return;
+
+      const tgl = new Date(tglInput);
+      tgl.setDate(tgl.getDate() + tambahHari);
+
+      const yyyy = tgl.getFullYear();
+      const mm = String(tgl.getMonth() + 1).padStart(2, "0");
+      const dd = String(tgl.getDate()).padStart(2, "0");
+
+      inputPulang.value = yyyy + "-" + mm + "-" + dd;
+    }
+
+    function kirimBookingWA(event) {
+      event.preventDefault();
+      if (!paketAktif) return;
+
+      const idBooking = buatIdBooking();
+      const nama = document.getElementById("namaPemesan").value.trim();
+      const identitas = document.getElementById("idIdentitas").value.trim();
+      const wa = document.getElementById("noWA").value.trim();
+      const email = document.getElementById("emailPemesan").value.trim();
+      const durasi = document.getElementById("durasiPaket").value;
+      const tgl = document.getElementById("tglBerangkat").value;
+      const tglPulang = document.getElementById("tglPulang").value;
+      const pax = parseInt(document.getElementById("jumlahPax").value, 10) || 1;
+      const alamat = document.getElementById("alamatPemesan").value.trim();
+      const catatan = document.getElementById("catatanKhusus").value.trim() || "-";
+
+      const daftarAddon = [];
+      document.querySelectorAll(".addon-checkbox:checked").forEach(cb => {
+        const id = cb.getAttribute("data-id");
+        const namaAddon = cb.getAttribute("data-nama");
+        const selectEl = document.getElementById("select-" + id);
+        const detailOpsi = selectEl ? " [" + selectEl.value + "]" : "";
+        daftarAddon.push("- " + namaAddon + detailOpsi + " (mohon konfirmasi harga)");
+      });
+
+      const teksAddon = daftarAddon.length > 0 ? "\n" + daftarAddon.join("\n") : " Tidak ada";
+      const totalHargaDasar = formatRupiah(paketAktif.hargaAngka * pax);
+
+      const pesan =
+        "*BOOKING ORDER - TRAVELORA*\n" +
+        "==========================\n" +
+        "ID Booking : " + idBooking + "\n" +
+        "Paket Wisata : " + paketAktif.nama + "\n" +
+        "Durasi Pilihan : " + durasi + "\n" +
+        "Tgl Berangkat : " + tgl + "\n" +
+        "Tgl Pulang : " + tglPulang + "\n" +
+        "Jumlah Peserta : " + pax + " Pax\n" +
+        "Estimasi Paket Dasar : " + totalHargaDasar + "\n" +
+        "Custom Tambahan (Add-on) :" + teksAddon + "\n\n" +
+        "*DATA PEMESAN*\n" +
+        "Nama Lengkap : " + nama + "\n" +
+        "No. KTP/Passport : " + identitas + "\n" +
+        "Alamat : " + alamat + "\n" +
+        "No. WhatsApp : " + wa + "\n" +
+        "Email : " + email + "\n" +
+        "Catatan : " + catatan + "\n" +
+        "==========================\n" +
+        "Mohon konfirmasi ketersediaan, rincian harga sesuai durasi & tambahan (jika ada), serta instruksi pembayaran. Terima kasih!";
+
+      window.open("https://wa.me/" + nomorWA + "?text=" + encodeURIComponent(pesan), "_blank");
+      tutupDetail();
+      document.getElementById("stepBooking").reset();
+      document.getElementById("jumlahPax").value = 1;
+    }
+
+    function tutupDetail() {
+      document.getElementById("detailModal").classList.remove("active");
+    }
+
+    document.addEventListener("keydown", e => { if (e.key === "Escape") tutupDetail(); });
+  </script>
+</body>
+</html>
