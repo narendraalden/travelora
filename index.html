@@ -6,6 +6,7 @@
   <title>Travelora - Menjelajah Dunia, Merajut Cerita</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    html { scroll-behavior: smooth; }
     body { color: #333; line-height: 1.6; background: #fafbfc; }
 
     /* Header & Logo */
@@ -88,6 +89,34 @@
     .hero .tagline { font-size: 1.25rem; font-weight: 500; color: #ffd19c; margin-bottom: 0.8rem; }
     .hero p.sub { max-width: 600px; margin: 0 auto; font-size: 1rem; color: #f1f5f9; }
 
+    /* Tombol Kategori di Hero (Indonesia / Internasional) */
+    .hero-cat-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-hero-cat {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      padding: 0.55rem 1.35rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      backdrop-filter: blur(4px);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .btn-hero-cat:hover {
+      background: #ffffff;
+      color: #0a2e5c;
+      border-color: #ffffff;
+      transform: translateY(-2px);
+    }
+
     /* Buttons */
     .btn {
       display: inline-block; background: #f28c1b; color: #fff;
@@ -102,6 +131,37 @@
 
     section { padding: 4rem 5%; }
     .section-title { text-align: center; margin-bottom: 2.5rem; font-size: 1.9rem; color: #0a2e5c; }
+
+    /* Sub-section Kategori Paket */
+    .package-category {
+      scroll-margin-top: 85px;
+      margin-bottom: 3.5rem;
+    }
+    .package-category:last-child {
+      margin-bottom: 0;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.7rem;
+      margin-bottom: 1.6rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .category-header h3 {
+      font-size: 1.45rem;
+      color: #0a2e5c;
+    }
+    .category-badge {
+      background: #e8f1f8;
+      color: #0a2e5c;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.3rem 0.85rem;
+      border-radius: 20px;
+    }
 
     /* Tentang / Makna Travelora */
     .about-section { background: #ffffff; border-bottom: 1px solid #e2e8f0; text-align: center; }
@@ -151,7 +211,7 @@
     .founder-card span { font-size: 0.85rem; color: #64748b; font-weight: 500; }
 
     /* Paket Grid */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.8rem; }
     .card {
       border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;
       box-shadow: 0 4px 12px rgba(0,0,0,0.06); background: #fff; display: flex; flex-direction: column;
@@ -446,6 +506,10 @@
     <h2 data-i18n="heroTitle">Jelajahi Keindahan Dunia Tanpa Ribet</h2>
     <p class="sub" data-i18n="heroSub">Open Trip &amp; Private Tour dengan fasilitas terbaik, pemandu berpengalaman, dan harga transparan.</p>
     <a href="#paket" class="btn" data-i18n="heroBtn">Lihat Paket Pilihan</a>
+    <div class="hero-cat-buttons">
+      <a href="#paket-indonesia" class="btn-hero-cat" data-i18n="heroBtnId">Indonesia</a>
+      <a href="#paket-internasional" class="btn-hero-cat" data-i18n="heroBtnInt">Internasional</a>
+    </div>
   </section>
 
   <section id="tentang" class="about-section">
@@ -492,42 +556,111 @@
 
   <section id="paket">
     <h2 class="section-title" data-i18n="packagesTitle">Paket Wisata Populer</h2>
-    <div class="grid">
-      <div class="card">
-        <img src="images/ubud.jpg" alt="Explore Bali">
-        <div class="card-body">
-          <h3>Explore Bali</h3>
-          <p class="desc" data-i18n="cardBaliDesc">Ubud, Kintamani, Nusa Penida, Hotel Bintang 3 &amp; Transport AC.</p>
-          <p class="price"><span data-i18n="cardBaliPrice">Mulai Rp 1.850.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
-          <div class="card-actions">
-            <button type="button" class="btn btn-secondary" onclick="bukaDetail('bali')" data-i18n="btnDetails">Lihat Detail</button>
-            <button type="button" class="btn" onclick="langsungBooking('bali')" data-i18n="btnBook">Pesan Sekarang</button>
+
+    <!-- KATEGORI 1: INDONESIA -->
+    <div id="paket-indonesia" class="package-category">
+      <div class="category-header">
+        <h3 data-i18n="catIdTitle">Destinasi Indonesia</h3>
+        <span class="category-badge" data-i18n="catIdBadge">Domestik</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <img src="images/ubud.jpg" alt="Explore Bali">
+          <div class="card-body">
+            <h3>Explore Bali</h3>
+            <p class="desc" data-i18n="cardBaliDesc">Ubud, Kintamani, Nusa Penida, Hotel Bintang 3 &amp; Transport AC.</p>
+            <p class="price"><span data-i18n="cardBaliPrice">Mulai Rp 1.850.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" onclick="bukaDetail('bali')" data-i18n="btnDetails">Lihat Detail</button>
+              <button type="button" class="btn" onclick="langsungBooking('bali')" data-i18n="btnBook">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=800&q=80" alt="Sailing Labuan Bajo">
+          <div class="card-body">
+            <h3>Sailing Labuan Bajo</h3>
+            <p class="desc" data-i18n="cardBajoDesc">Pulau Padar, Pink Beach, Pulau Komodo, Kapal Phinisi AC &amp; Hotel Bintang 3.</p>
+            <p class="price"><span data-i18n="cardBajoPrice">Mulai Rp 2.750.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" onclick="bukaDetail('bajo')" data-i18n="btnDetails">Lihat Detail</button>
+              <button type="button" class="btn" onclick="langsungBooking('bajo')" data-i18n="btnBook">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=800&q=80" alt="Sunrise Bromo & Malang">
+          <div class="card-body">
+            <h3>Sunrise Bromo &amp; Malang</h3>
+            <p class="desc" data-i18n="cardBromoDesc">Jeep Bromo, Penanjakan, Kawah Bromo, Pasir Berbisik, Wisata Apel &amp; Hotel Bintang 3.</p>
+            <p class="price"><span data-i18n="cardBromoPrice">Mulai Rp 950.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" onclick="bukaDetail('bromo')" data-i18n="btnDetails">Lihat Detail</button>
+              <button type="button" class="btn" onclick="langsungBooking('bromo')" data-i18n="btnBook">Pesan Sekarang</button>
+            </div>
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=800&q=80" alt="Sailing Labuan Bajo">
-        <div class="card-body">
-          <h3>Sailing Labuan Bajo</h3>
-          <p class="desc" data-i18n="cardBajoDesc">Pulau Padar, Pink Beach, Pulau Komodo, Kapal Phinisi AC &amp; Hotel Bintang 3.</p>
-          <p class="price"><span data-i18n="cardBajoPrice">Mulai Rp 2.750.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
-          <div class="card-actions">
-            <button type="button" class="btn btn-secondary" onclick="bukaDetail('bajo')" data-i18n="btnDetails">Lihat Detail</button>
-            <button type="button" class="btn" onclick="langsungBooking('bajo')" data-i18n="btnBook">Pesan Sekarang</button>
+    <!-- KATEGORI 2: INTERNASIONAL -->
+    <div id="paket-internasional" class="package-category">
+      <div class="category-header">
+        <h3 data-i18n="catIntTitle">Destinasi Internasional</h3>
+        <span class="category-badge" data-i18n="catIntBadge">Luar Negeri</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=80" alt="Explore Malaysia">
+          <div class="card-body">
+            <h3>Explore Malaysia</h3>
+            <p class="desc" data-i18n="cardMalaysiaDesc">Kuala Lumpur, Twin Towers, Batu Caves, Genting Highlands &amp; Hotel Bintang 3.</p>
+            <p class="price"><span data-i18n="cardMalaysiaPrice">Mulai Rp 3.250.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" onclick="bukaDetail('malaysia')" data-i18n="btnDetails">Lihat Detail</button>
+              <button type="button" class="btn" onclick="langsungBooking('malaysia')" data-i18n="btnBook">Pesan Sekarang</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=800&q=80" alt="Sunrise Bromo & Malang">
-        <div class="card-body">
-          <h3>Sunrise Bromo &amp; Malang</h3>
-          <p class="desc" data-i18n="cardBromoDesc">Jeep Bromo, Penanjakan, Kawah Bromo, Pasir Berbisik, Wisata Apel &amp; Hotel Bintang 3.</p>
-          <p class="price"><span data-i18n="cardBromoPrice">Mulai Rp 950.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
-          <div class="card-actions">
-            <button type="button" class="btn btn-secondary" onclick="bukaDetail('bromo')" data-i18n="btnDetails">Lihat Detail</button>
-            <button type="button" class="btn" onclick="langsungBooking('bromo')" data-i18n="btnBook">Pesan Sekarang</button>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80" alt="Explore Vietnam">
+          <div class="card-body">
+            <h3>Explore Vietnam</h3>
+            <p class="desc" data-i18n="cardVietnamDesc">Hanoi, Ha Long Bay Cruise, Sapa / Da Nang, Hotel Bintang 3 &amp; Transport AC.</p>
+            <p class="price"><span data-i18n="cardVietnamPrice">Mulai Rp 4.450.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" onclick="bukaDetail('vietnam')" data-i18n="btnDetails">Lihat Detail</button>
+              <button type="button" class="btn" onclick="langsungBooking('vietnam')" data-i18n="btnBook">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80" alt="Explore Thailand">
+          <div class="card-body">
+            <h3>Explore Thailand</h3>
+            <p class="desc" data-i18n="cardThailandDesc">Bangkok, Wat Arun, Pattaya / Phuket, Wisata Belanja &amp; Hotel Bintang 3.</p>
+            <p class="price"><span data-i18n="cardThailandPrice">Mulai Rp 3.850.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" onclick="bukaDetail('thailand')" data-i18n="btnDetails">Lihat Detail</button>
+              <button type="button" class="btn" onclick="langsungBooking('thailand')" data-i18n="btnBook">Pesan Sekarang</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=800&q=80" alt="Explore Singapura">
+          <div class="card-body">
+            <h3>Explore Singapura</h3>
+            <p class="desc" data-i18n="cardSingaporeDesc">Marina Bay Sands, Merlion Park, Gardens by the Bay, Sentosa &amp; Hotel Bintang 3.</p>
+            <p class="price"><span data-i18n="cardSingaporePrice">Mulai Rp 3.650.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary" onclick="bukaDetail('singapore')" data-i18n="btnDetails">Lihat Detail</button>
+              <button type="button" class="btn" onclick="langsungBooking('singapore')" data-i18n="btnBook">Pesan Sekarang</button>
+            </div>
           </div>
         </div>
       </div>
@@ -560,7 +693,7 @@
             </svg>
           </div>
           <h3 data-i18n="why2Title">Pilihan Destinasi</h3>
-          <p data-i18n="why2Desc">Banyak pilihan perjalanan menarik di seluruh Dunia.</p>
+          <p data-i18n="why2Desc">Banyak pilihan perjalanan menarik di seluruh Nusantara &amp; Mancanegara.</p>
         </div>
 
         <div class="why-item">
@@ -766,18 +899,32 @@
         heroTitle: "Jelajahi Keindahan Dunia Tanpa Ribet",
         heroSub: "Open Trip & Private Tour dengan fasilitas terbaik, pemandu berpengalaman, dan harga transparan.",
         heroBtn: "Lihat Paket Pilihan",
+        heroBtnId: "Indonesia",
+        heroBtnInt: "Internasional",
         aboutTitle: "Tentang Travelora",
         aboutDesc: "Travelora hadir sebagai teman perjalanan yang membawa setiap orang lebih dekat dengan keindahan dunia. Kami percaya bahwa setiap sudut sebuah tempat memiliki cerita dan sejarah yang berbeda. Hingga setiap perjalanan memiliki makna, dan pengalaman yang layak menjadi sebuah kenangan.",
         aboutQuote: "\u201CBukan sekadar perjalanan, melainkan cerita yang akan selalu dikenang.\u201D",
         officeLabel: "Alamat Kantor",
         foundersTitle: "Tim Founder",
         packagesTitle: "Paket Wisata Populer",
+        catIdTitle: "Destinasi Indonesia",
+        catIdBadge: "Domestik",
+        catIntTitle: "Destinasi Internasional",
+        catIntBadge: "Luar Negeri",
         cardBaliDesc: "Ubud, Kintamani, Nusa Penida, Hotel Bintang 3 & Transport AC.",
         cardBaliPrice: "Mulai Rp 1.850.000 / pax",
         cardBajoDesc: "Pulau Padar, Pink Beach, Pulau Komodo, Kapal Phinisi AC & Hotel Bintang 3.",
         cardBajoPrice: "Mulai Rp 2.750.000 / pax",
         cardBromoDesc: "Jeep Bromo, Penanjakan, Kawah Bromo, Pasir Berbisik, Wisata Apel & Hotel Bintang 3.",
         cardBromoPrice: "Mulai Rp 950.000 / pax",
+        cardMalaysiaDesc: "Kuala Lumpur, Twin Towers, Batu Caves, Genting Highlands & Hotel Bintang 3.",
+        cardMalaysiaPrice: "Mulai Rp 3.250.000 / pax",
+        cardVietnamDesc: "Hanoi, Ha Long Bay Cruise, Sapa / Da Nang, Hotel Bintang 3 & Transport AC.",
+        cardVietnamPrice: "Mulai Rp 4.450.000 / pax",
+        cardThailandDesc: "Bangkok, Wat Arun, Pattaya / Phuket, Wisata Belanja & Hotel Bintang 3.",
+        cardThailandPrice: "Mulai Rp 3.850.000 / pax",
+        cardSingaporeDesc: "Marina Bay Sands, Merlion Park, Gardens by the Bay, Sentosa & Hotel Bintang 3.",
+        cardSingaporePrice: "Mulai Rp 3.650.000 / pax",
         cardDurationNote: "Pilihan durasi tersedia saat pemesanan",
         btnDetails: "Lihat Detail",
         btnBook: "Pesan Sekarang",
@@ -786,7 +933,7 @@
         why1Title: "Aman & Terpercaya",
         why1Desc: "Kenyamanan dan kepercayaan menjadi prioritas utama kami.",
         why2Title: "Pilihan Destinasi",
-        why2Desc: "Banyak pilihan perjalanan menarik di seluruh Dunia.",
+        why2Desc: "Banyak pilihan perjalanan menarik di seluruh Nusantara & Mancanegara.",
         why3Title: "Pelayanan Ramah",
         why3Desc: "Tim support siap membantu kebutuhan perjalanan Anda.",
         why4Title: "Harga Bersahabat",
@@ -834,21 +981,35 @@
         navWhy: "Why Us",
         navContact: "Contact",
         heroTagline: "Explore the World, Weave Stories.",
-        heroTitle: "Explore the Beauty of Indonesia Hassle-Free",
+        heroTitle: "Explore the Beauty of the World Hassle-Free",
         heroSub: "Open Trip & Private Tour with the best facilities, experienced guides, and transparent pricing.",
         heroBtn: "View Tour Packages",
+        heroBtnId: "Indonesia",
+        heroBtnInt: "International",
         aboutTitle: "About Travelora",
         aboutDesc: "Travelora is here as a travel companion that brings everyone closer to the beauty of the world. We believe that every corner of a place holds its own unique story and history. So that every journey carries meaning, and every experience becomes a cherished memory.",
         aboutQuote: "\u201CNot just a journey, but a story that will always be remembered.\u201D",
         officeLabel: "Office Address",
         foundersTitle: "Founder Team",
         packagesTitle: "Popular Tour Packages",
+        catIdTitle: "Indonesia Destinations",
+        catIdBadge: "Domestic",
+        catIntTitle: "International Destinations",
+        catIntBadge: "Overseas",
         cardBaliDesc: "Ubud, Kintamani, Nusa Penida, 3-Star Hotel & AC Transport.",
         cardBaliPrice: "From IDR 1,850,000 / pax",
         cardBajoDesc: "Padar Island, Pink Beach, Komodo Island, AC Phinisi Boat & 3-Star Hotel.",
         cardBajoPrice: "From IDR 2,750,000 / pax",
         cardBromoDesc: "Bromo Jeep, Penanjakan, Bromo Crater, Whispering Sand, Apple Picking & 3-Star Hotel.",
         cardBromoPrice: "From IDR 950,000 / pax",
+        cardMalaysiaDesc: "Kuala Lumpur, Twin Towers, Batu Caves, Genting Highlands & 3-Star Hotel.",
+        cardMalaysiaPrice: "From IDR 3,250,000 / pax",
+        cardVietnamDesc: "Hanoi, Ha Long Bay Cruise, Sapa / Da Nang, 3-Star Hotel & AC Transport.",
+        cardVietnamPrice: "From IDR 4,450,000 / pax",
+        cardThailandDesc: "Bangkok, Wat Arun, Pattaya / Phuket, Shopping Tour & 3-Star Hotel.",
+        cardThailandPrice: "From IDR 3,850,000 / pax",
+        cardSingaporeDesc: "Marina Bay Sands, Merlion Park, Gardens by the Bay, Sentosa & 3-Star Hotel.",
+        cardSingaporePrice: "From IDR 3,650,000 / pax",
         cardDurationNote: "Duration options available during booking",
         btnDetails: "View Details",
         btnBook: "Book Now",
@@ -857,7 +1018,7 @@
         why1Title: "Safe & Trusted",
         why1Desc: "Your comfort and trust are always our top priorities.",
         why2Title: "Curated Destinations",
-        why2Desc: "Wide selections of exciting trips across the archipelago.",
+        why2Desc: "Wide selections of exciting trips across Indonesia & Overseas.",
         why3Title: "Friendly Service",
         why3Desc: "Our support team is ready to assist your travel needs.",
         why4Title: "Fair Pricing",
@@ -914,7 +1075,7 @@
         nama: "Explore Bali",
         durasiDefault: "3H2M",
         hargaAngka: 1850000,
-        kategori: { id: "Wisata Budaya, Alam & Bahari", en: "Culture, Nature & Marine Tour" },
+        kategori: { id: "Domestik • Wisata Budaya, Alam & Bahari", en: "Domestic • Culture, Nature & Marine Tour" },
         harga: { id: "Mulai Rp 1.850.000 / pax", en: "From IDR 1,850,000 / pax" },
         deskripsi: {
           id: "Paket liburan lengkap menikmati Ubud, Kintamani, dan Nusa Penida dengan minimal Hotel Bintang 3. Durasi perjalanan & upgrade akomodasi dapat dipilih saat pemesanan.",
@@ -967,7 +1128,7 @@
         nama: "Sailing Labuan Bajo",
         durasiDefault: "3H2M",
         hargaAngka: 2750000,
-        kategori: { id: "Liveaboard / Wisata Bahari", en: "Liveaboard / Marine Tour" },
+        kategori: { id: "Domestik • Liveaboard / Wisata Bahari", en: "Domestic • Liveaboard / Marine Tour" },
         harga: { id: "Mulai Rp 2.750.000 / pax", en: "From IDR 2,750,000 / pax" },
         deskripsi: {
           id: "Berlayar di kapal Phinisi AC menyusuri Taman Nasional Komodo dengan fasilitas minimal Hotel Bintang 3. Durasi perjalanan & upgrade akomodasi dapat dipilih saat pemesanan.",
@@ -1009,7 +1170,7 @@
         nama: "Sunrise Bromo & Malang",
         durasiDefault: "2H1M",
         hargaAngka: 950000,
-        kategori: { id: "Wisata Pegunungan", en: "Mountain Tour" },
+        kategori: { id: "Domestik • Wisata Pegunungan", en: "Domestic • Mountain Tour" },
         harga: { id: "Mulai Rp 950.000 / pax", en: "From IDR 950,000 / pax" },
         deskripsi: {
           id: "Mengejar golden sunrise di Bromo naik Jeep 4x4 dan wisata petik apel di Malang dengan minimal Hotel Bintang 3. Durasi perjalanan & upgrade akomodasi dapat dipilih saat pemesanan.",
@@ -1046,6 +1207,174 @@
           { id: "bromo-sewa", nama: { id: "Sewa jaket / kuda", en: "Jacket / horse rental" } },
           { id: "bromo-makan", nama: { id: "Makan di luar paket", en: "Additional meals" }, opsi: opsiMakan }
         ]
+      },
+      malaysia: {
+        nama: "Explore Malaysia",
+        durasiDefault: "3H2M",
+        hargaAngka: 3250000,
+        kategori: { id: "Internasional • City Tour & Budaya", en: "International • City & Culture Tour" },
+        harga: { id: "Mulai Rp 3.250.000 / pax", en: "From IDR 3,250,000 / pax" },
+        deskripsi: {
+          id: "Nikmati pesona Kuala Lumpur, Petronas Twin Towers, Batu Caves, dan Genting Highlands dengan minimal Hotel Bintang 3. Durasi perjalanan & upgrade akomodasi dapat dipilih saat pemesanan.",
+          en: "Experience Kuala Lumpur, Petronas Twin Towers, Batu Caves, and Genting Highlands with a minimum 3-Star Hotel. Duration and hotel upgrades can be selected during booking."
+        },
+        itinerary: [
+          {
+            judul: "Kuala Lumpur - Twin Towers",
+            kegiatan: {
+              id: "Penjemputan Bandara KLIA -> Dataran Merdeka -> Foto di Petronas Twin Towers -> Check-in hotel.",
+              en: "KLIA Airport pickup -> Merdeka Square -> Petronas Twin Towers photo stop -> Hotel check-in."
+            },
+            foto: [{ label: "Kuala Lumpur", url: "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=500&q=80" }]
+          },
+          {
+            judul: "Batu Caves - Genting Highlands",
+            kegiatan: {
+              id: "Kunjungan Batu Caves -> Cable Car menuju Genting Highlands -> Wisata belanja Bukit Bintang.",
+              en: "Visit Batu Caves -> Cable Car to Genting Highlands -> Shopping at Bukit Bintang."
+            },
+            foto: [{ label: "Batu Caves", url: "https://images.unsplash.com/photo-1508062878650-88b52897f298?auto=format&fit=crop&w=500&q=80" }]
+          }
+        ],
+        include: {
+          id: ["Hotel bintang 3 + sarapan", "Transportasi AC + local guide", "Tiket cable car Genting PP", "Air mineral harian"],
+          en: ["3-star hotel + breakfast", "AC transport + local guide", "Round-trip Genting cable car", "Daily mineral water"]
+        },
+        exclude: {
+          id: ["Tiket pesawat PP", "Makan di luar program", "Tip guide & pengeluaran pribadi"],
+          en: ["Round-trip flight tickets", "Meals outside itinerary", "Guide tips & personal expenses"]
+        },
+        addons: [
+          { id: "my-pesawat", nama: { id: "Tiket pesawat", en: "Flight tickets" }, opsi: opsiPesawat },
+          { id: "my-makan", nama: { id: "Makan di luar program", en: "Additional meals" }, opsi: opsiMakan },
+          { id: "my-tip", nama: { id: "Tip guide", en: "Guide tip" } }
+        ]
+      },
+      vietnam: {
+        nama: "Explore Vietnam",
+        durasiDefault: "4H3M",
+        hargaAngka: 4450000,
+        kategori: { id: "Internasional • Alam & Budaya", en: "International • Nature & Culture" },
+        harga: { id: "Mulai Rp 4.450.000 / pax", en: "From IDR 4,450,000 / pax" },
+        deskripsi: {
+          id: "Jelajahi keindahan Hanoi Old Quarter, berlayar di Ha Long Bay, dan pesona alam Vietnam dengan minimal Hotel Bintang 3. Durasi perjalanan & upgrade akomodasi dapat dipilih saat pemesanan.",
+          en: "Explore Hanoi Old Quarter, cruise through Ha Long Bay, and discover Vietnam's scenic beauty with a minimum 3-Star Hotel. Duration and hotel upgrades can be selected during booking."
+        },
+        itinerary: [
+          {
+            judul: "Hanoi Old Quarter",
+            kegiatan: {
+              id: "Penjemputan Bandara -> Hoan Kiem Lake -> Jalan-jalan Hanoi Old Quarter -> Check-in hotel.",
+              en: "Airport pickup -> Hoan Kiem Lake -> Explore Hanoi Old Quarter -> Hotel check-in."
+            },
+            foto: [{ label: "Ha Long Bay", url: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=500&q=80" }]
+          },
+          {
+            judul: "Ha Long Bay Cruise",
+            kegiatan: {
+              id: "Perjalanan ke Ha Long Bay -> Berlayar menyusuri pulau kapur & goa -> Kembali ke Hanoi.",
+              en: "Transfer to Ha Long Bay -> Cruise through limestone islands & caves -> Return to Hanoi."
+            },
+            foto: [{ label: "Hanoi & Bay", url: "https://images.unsplash.com/photo-1557750255-c76072a7aad1?auto=format&fit=crop&w=500&q=80" }]
+          }
+        ],
+        include: {
+          id: ["Hotel bintang 3 + sarapan", "Transportasi AC + local guide", "Tiket cruise Ha Long Bay", "Tiket masuk objek wisata"],
+          en: ["3-star hotel + breakfast", "AC transport + local guide", "Ha Long Bay cruise ticket", "Entrance tickets to attractions"]
+        },
+        exclude: {
+          id: ["Tiket pesawat PP", "Makan di luar program", "Tip guide & pengeluaran pribadi"],
+          en: ["Round-trip flight tickets", "Meals outside itinerary", "Guide tips & personal expenses"]
+        },
+        addons: [
+          { id: "vn-pesawat", nama: { id: "Tiket pesawat", en: "Flight tickets" }, opsi: opsiPesawat },
+          { id: "vn-makan", nama: { id: "Makan di luar program", en: "Additional meals" }, opsi: opsiMakan },
+          { id: "vn-tip", nama: { id: "Tip guide", en: "Guide tip" } }
+        ]
+      },
+      thailand: {
+        nama: "Explore Thailand",
+        durasiDefault: "4H3M",
+        hargaAngka: 3850000,
+        kategori: { id: "Internasional • City Tour & Kuliner", en: "International • City & Culinary Tour" },
+        harga: { id: "Mulai Rp 3.850.000 / pax", en: "From IDR 3,850,000 / pax" },
+        deskripsi: {
+          id: "Wisata seru di Bangkok, menyusuri Sungai Chao Phraya ke Wat Arun, Pattaya / Phuket, serta surga belanja dengan minimal Hotel Bintang 3.",
+          en: "Fun getaway in Bangkok, cruising Chao Phraya River to Wat Arun, Pattaya / Phuket, and shopping hubs with a minimum 3-Star Hotel."
+        },
+        itinerary: [
+          {
+            judul: "Bangkok - Wat Arun",
+            kegiatan: {
+              id: "Penjemputan Bandara -> Chao Phraya River -> Wat Arun -> Wisata kuliner & belanja Pratunam.",
+              en: "Airport pickup -> Chao Phraya River -> Wat Arun -> Pratunam food & shopping tour."
+            },
+            foto: [{ label: "Wat Arun, Bangkok", url: "https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=500&q=80" }]
+          },
+          {
+            judul: "Pattaya - Shopping Tour",
+            kegiatan: {
+              id: "Kunjungan Nong Nooch Village -> Pattaya Beach -> Kembali ke Bangkok.",
+              en: "Visit Nong Nooch Village -> Pattaya Beach -> Return to Bangkok."
+            },
+            foto: [{ label: "Thailand", url: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=500&q=80" }]
+          }
+        ],
+        include: {
+          id: ["Hotel bintang 3 + sarapan", "Transportasi AC + local guide", "Tiket boat Chao Phraya", "Tiket masuk objek wisata"],
+          en: ["3-star hotel + breakfast", "AC transport + local guide", "Chao Phraya boat ticket", "Entrance tickets to attractions"]
+        },
+        exclude: {
+          id: ["Tiket pesawat PP", "Makan di luar program", "Tip guide & pengeluaran pribadi"],
+          en: ["Round-trip flight tickets", "Meals outside itinerary", "Guide tips & personal expenses"]
+        },
+        addons: [
+          { id: "th-pesawat", nama: { id: "Tiket pesawat", en: "Flight tickets" }, opsi: opsiPesawat },
+          { id: "th-makan", nama: { id: "Makan di luar program", en: "Additional meals" }, opsi: opsiMakan },
+          { id: "th-tip", nama: { id: "Tip guide", en: "Guide tip" } }
+        ]
+      },
+      singapore: {
+        nama: "Explore Singapura",
+        durasiDefault: "3H2M",
+        hargaAngka: 3650000,
+        kategori: { id: "Internasional • City Tour Modern", en: "International • Modern City Tour" },
+        harga: { id: "Mulai Rp 3.650.000 / pax", en: "From IDR 3,650,000 / pax" },
+        deskripsi: {
+          id: "Liburan praktis menikmati ikon modern Singapura: Marina Bay Sands, Merlion Park, Gardens by the Bay, dan Pulau Sentosa dengan minimal Hotel Bintang 3.",
+          en: "Practical holiday visiting Singapore's modern icons: Marina Bay Sands, Merlion Park, Gardens by the Bay, and Sentosa Island with a minimum 3-Star Hotel."
+        },
+        itinerary: [
+          {
+            judul: "Merlion Park - Marina Bay",
+            kegiatan: {
+              id: "Penjemputan Bandara Changi -> Jewel Changi -> Merlion Park -> Marina Bay Sands.",
+              en: "Changi Airport pickup -> Jewel Changi -> Merlion Park -> Marina Bay Sands."
+            },
+            foto: [{ label: "Marina Bay Sands", url: "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=500&q=80" }]
+          },
+          {
+            judul: "Gardens by the Bay - Sentosa",
+            kegiatan: {
+              id: "Gardens by the Bay -> Sentosa Island -> Orchard Road & Bugis Street.",
+              en: "Gardens by the Bay -> Sentosa Island -> Orchard Road & Bugis Street."
+            },
+            foto: [{ label: "Singapore", url: "https://images.unsplash.com/photo-1565967511849-76a60a516170?auto=format&fit=crop&w=500&q=80" }]
+          }
+        ],
+        include: {
+          id: ["Hotel bintang 3 + sarapan", "Transportasi AC / MRT Pass", "Local guide berpengalaman", "Dokumentasi standar"],
+          en: ["3-star hotel + breakfast", "AC transport / MRT Pass", "Experienced local guide", "Standard documentation"]
+        },
+        exclude: {
+          id: ["Tiket pesawat PP", "Tiket Universal Studios / wahana", "Makan & pengeluaran pribadi"],
+          en: ["Round-trip flight tickets", "Universal Studios / attraction rides", "Meals & personal expenses"]
+        },
+        addons: [
+          { id: "sg-pesawat", nama: { id: "Tiket pesawat", en: "Flight tickets" }, opsi: opsiPesawat },
+          { id: "sg-makan", nama: { id: "Makan di luar program", en: "Additional meals" }, opsi: opsiMakan },
+          { id: "sg-tip", nama: { id: "Tip guide", en: "Guide tip" } }
+        ]
       }
     };
 
@@ -1076,7 +1405,6 @@
         if (opt.dataset[lang]) opt.textContent = opt.dataset[lang];
       });
 
-      // Jika modal sedang terbuka, refresh isinya sesuai bahasa baru
       if (document.getElementById("detailModal").classList.contains("active") && kodePaketAktif) {
         const sedangBooking = document.getElementById("stepBooking").style.display === "block";
         renderDetail(kodePaketAktif);
