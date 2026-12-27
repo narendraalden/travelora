@@ -20,6 +20,7 @@
       top: 0;
       z-index: 100;
       box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      gap: 1rem;
     }
     .brand {
       display: flex;
@@ -27,6 +28,7 @@
       text-decoration: none;
       height: 60px;
       overflow: hidden;
+      flex-shrink: 0;
     }
     .brand img {
       height: 130px;
@@ -34,15 +36,47 @@
       display: block;
       object-fit: contain;
     }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+    }
     nav a {
       color: #0a2e5c;
       text-decoration: none;
-      margin-left: 1.5rem;
+      margin-left: 1.3rem;
       font-weight: 600;
       font-size: 0.95rem;
       transition: color 0.2s;
     }
     nav a:hover { color: #f28c1b; }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      border: 1.5px solid #0a2e5c;
+      border-radius: 20px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      background: #fff;
+      color: #0a2e5c;
+      border: none;
+      padding: 0.28rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .lang-btn.active {
+      background: #0a2e5c;
+      color: #fff;
+    }
 
     /* Hero Section */
     .hero {
@@ -92,14 +126,26 @@
       gap: 1.8rem; max-width: 820px; margin: 0 auto;
     }
     .founder-card {
-      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
-      padding: 1.5rem 1rem; text-align: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.8rem 1.2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       transition: transform 0.2s, box-shadow 0.2s;
     }
     .founder-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
     .founder-card img {
-      width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
-      border: 3px solid #f28c1b; margin-bottom: 1rem;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid #f28c1b;
+      margin: 0 auto 1rem auto;
+      display: block;
     }
     .founder-card h4 { color: #0a2e5c; font-size: 1.05rem; margin-bottom: 0.25rem; }
     .founder-card span { font-size: 0.85rem; color: #64748b; font-weight: 500; }
@@ -357,6 +403,10 @@
     @media (max-width: 900px) {
       .why-grid { grid-template-columns: repeat(2, 1fr); }
     }
+    @media (max-width: 720px) {
+      nav a { margin-left: 0.75rem; font-size: 0.82rem; }
+      .nav-wrap { gap: 0.6rem; }
+    }
     @media (max-width: 600px) {
       .why-grid { grid-template-columns: 1fr; }
       .why-title { font-size: 1.75rem; }
@@ -367,7 +417,7 @@
       .addon-select-wrap { padding-left: 0; }
       .hero h2 { font-size: 2rem; }
       .brand img { height: 95px; }
-      nav a { margin-left: 0.9rem; font-size: 0.85rem; }
+      header { flex-wrap: wrap; justify-content: center; padding-bottom: 0.7rem; }
     }
   </style>
 </head>
@@ -377,42 +427,48 @@
     <a href="#" class="brand">
       <img src="images/Travelora Airway Logo.jpg" alt="Travelora Logo">
     </a>
-    <nav>
-      <a href="#tentang">Tentang</a>
-      <a href="#paket">Paket Wisata</a>
-      <a href="#keunggulan">Keunggulan</a>
-      <a href="#kontak">Kontak</a>
-    </nav>
+    <div class="nav-wrap">
+      <nav>
+        <a href="#tentang" data-i18n="navAbout">Tentang</a>
+        <a href="#paket" data-i18n="navPackages">Paket Wisata</a>
+        <a href="#keunggulan" data-i18n="navWhy">Keunggulan</a>
+        <a href="#kontak" data-i18n="navContact">Kontak</a>
+      </nav>
+      <div class="lang-switch" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" id="btn-id" onclick="setLanguage('id')">ID</button>
+        <button type="button" class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+      </div>
+    </div>
   </header>
 
   <section class="hero">
-    <p class="tagline">Menjelajah Dunia, Merajut Cerita.</p>
-    <h2>Jelajahi Keindahan Nusantara Tanpa Ribet</h2>
-    <p class="sub">Open Trip &amp; Private Tour dengan fasilitas terbaik, pemandu berpengalaman, dan harga transparan.</p>
-    <a href="#paket" class="btn">Lihat Paket Pilihan</a>
+    <p class="tagline" data-i18n="heroTagline">Menjelajah Dunia, Merajut Cerita.</p>
+    <h2 data-i18n="heroTitle">Jelajahi Keindahan Nusantara Tanpa Ribet</h2>
+    <p class="sub" data-i18n="heroSub">Open Trip &amp; Private Tour dengan fasilitas terbaik, pemandu berpengalaman, dan harga transparan.</p>
+    <a href="#paket" class="btn" data-i18n="heroBtn">Lihat Paket Pilihan</a>
   </section>
 
   <section id="tentang" class="about-section">
     <div class="about-box">
-      <h2 class="section-title">Tentang Travelora</h2>
-      <p>
-        Travelora hadir sebagai teman perjalanan yang membawa setiap orang lebih dekat dengan keindahan Nusantara.
-        Kami percaya bahwa setiap sudut Indonesia memiliki cerita, setiap perjalanan memiliki makna, dan setiap
-        pengalaman layak menjadi kenangan.
+      <h2 class="section-title" data-i18n="aboutTitle">Tentang Travelora</h2>
+      <p data-i18n="aboutDesc">
+        Travelora hadir sebagai teman perjalanan yang membawa setiap orang lebih dekat dengan keindahan dunia.
+        Kami percaya bahwa setiap sudut sebuah tempat memiliki cerita dan sejarah yang berbeda.
+        Hingga setiap perjalanan memiliki makna, dan pengalaman yang layak menjadi sebuah kenangan.
       </p>
-      <div class="about-quote">
+      <div class="about-quote" data-i18n="aboutQuote">
         &ldquo;Bukan sekadar perjalanan, melainkan cerita yang akan selalu dikenang.&rdquo;
       </div>
 
       <div>
         <div class="about-address">
-          <strong>Alamat Kantor</strong>
+          <strong data-i18n="officeLabel">Alamat Kantor</strong>
           Jl. H. Baping No.32, RT.2/RW.9, Ciracas, Kec. Ciracas, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13740
         </div>
       </div>
 
       <div class="founders-section">
-        <h3 class="founders-title">Tim Founder</h3>
+        <h3 class="founders-title" data-i18n="foundersTitle">Tim Founder</h3>
         <div class="founders-grid">
           <div class="founder-card">
             <img src="images/narendra.jpg" alt="Narendra Muhammad Alden">
@@ -435,17 +491,17 @@
   </section>
 
   <section id="paket">
-    <h2 class="section-title">Paket Wisata Populer</h2>
+    <h2 class="section-title" data-i18n="packagesTitle">Paket Wisata Populer</h2>
     <div class="grid">
       <div class="card">
         <img src="images/ubud.jpg" alt="Explore Bali">
         <div class="card-body">
           <h3>Explore Bali</h3>
-          <p class="desc">Ubud, Kintamani, Nusa Penida, Hotel Bintang 3 &amp; Transport AC.</p>
-          <p class="price">Mulai Rp 1.850.000 / pax <small>Pilihan durasi tersedia saat pemesanan</small></p>
+          <p class="desc" data-i18n="cardBaliDesc">Ubud, Kintamani, Nusa Penida, Hotel Bintang 3 &amp; Transport AC.</p>
+          <p class="price"><span data-i18n="cardBaliPrice">Mulai Rp 1.850.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
           <div class="card-actions">
-            <button type="button" class="btn btn-secondary" onclick="bukaDetail('bali')">Lihat Detail</button>
-            <button type="button" class="btn" onclick="langsungBooking('bali')">Pesan Sekarang</button>
+            <button type="button" class="btn btn-secondary" onclick="bukaDetail('bali')" data-i18n="btnDetails">Lihat Detail</button>
+            <button type="button" class="btn" onclick="langsungBooking('bali')" data-i18n="btnBook">Pesan Sekarang</button>
           </div>
         </div>
       </div>
@@ -454,11 +510,11 @@
         <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=800&q=80" alt="Sailing Labuan Bajo">
         <div class="card-body">
           <h3>Sailing Labuan Bajo</h3>
-          <p class="desc">Pulau Padar, Pink Beach, Pulau Komodo, Kapal Phinisi AC.</p>
-          <p class="price">Mulai Rp 2.750.000 / pax <small>Pilihan durasi tersedia saat pemesanan</small></p>
+          <p class="desc" data-i18n="cardBajoDesc">Pulau Padar, Pink Beach, Pulau Komodo, Kapal Phinisi AC &amp; Hotel Bintang 3.</p>
+          <p class="price"><span data-i18n="cardBajoPrice">Mulai Rp 2.750.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
           <div class="card-actions">
-            <button type="button" class="btn btn-secondary" onclick="bukaDetail('bajo')">Lihat Detail</button>
-            <button type="button" class="btn" onclick="langsungBooking('bajo')">Pesan Sekarang</button>
+            <button type="button" class="btn btn-secondary" onclick="bukaDetail('bajo')" data-i18n="btnDetails">Lihat Detail</button>
+            <button type="button" class="btn" onclick="langsungBooking('bajo')" data-i18n="btnBook">Pesan Sekarang</button>
           </div>
         </div>
       </div>
@@ -467,11 +523,11 @@
         <img src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=800&q=80" alt="Sunrise Bromo & Malang">
         <div class="card-body">
           <h3>Sunrise Bromo &amp; Malang</h3>
-          <p class="desc">Jeep Bromo, Penanjakan, Kawah Bromo, Pasir Berbisik &amp; Wisata Apel.</p>
-          <p class="price">Mulai Rp 950.000 / pax <small>Pilihan durasi tersedia saat pemesanan</small></p>
+          <p class="desc" data-i18n="cardBromoDesc">Jeep Bromo, Penanjakan, Kawah Bromo, Pasir Berbisik, Wisata Apel &amp; Hotel Bintang 3.</p>
+          <p class="price"><span data-i18n="cardBromoPrice">Mulai Rp 950.000 / pax</span> <small data-i18n="cardDurationNote">Pilihan durasi tersedia saat pemesanan</small></p>
           <div class="card-actions">
-            <button type="button" class="btn btn-secondary" onclick="bukaDetail('bromo')">Lihat Detail</button>
-            <button type="button" class="btn" onclick="langsungBooking('bromo')">Pesan Sekarang</button>
+            <button type="button" class="btn btn-secondary" onclick="bukaDetail('bromo')" data-i18n="btnDetails">Lihat Detail</button>
+            <button type="button" class="btn" onclick="langsungBooking('bromo')" data-i18n="btnBook">Pesan Sekarang</button>
           </div>
         </div>
       </div>
@@ -480,8 +536,8 @@
 
   <section id="keunggulan" class="why-section">
     <div class="why-container">
-      <h2 class="why-title">Kenapa Harus Travelora?</h2>
-      <p class="why-subtitle">Teman terbaik untuk setiap perjalanan Anda.</p>
+      <h2 class="why-title" data-i18n="whyTitle">Kenapa Harus Travelora?</h2>
+      <p class="why-subtitle" data-i18n="whySubtitle">Teman terbaik untuk setiap perjalanan Anda.</p>
 
       <div class="why-grid">
         <div class="why-item">
@@ -491,8 +547,8 @@
               <path d="m9 12 2 2 4-4"/>
             </svg>
           </div>
-          <h3>Aman &amp; Terpercaya</h3>
-          <p>Kenyamanan dan kepercayaan menjadi prioritas utama kami.</p>
+          <h3 data-i18n="why1Title">Aman &amp; Terpercaya</h3>
+          <p data-i18n="why1Desc">Kenyamanan dan kepercayaan menjadi prioritas utama kami.</p>
         </div>
 
         <div class="why-item">
@@ -503,8 +559,8 @@
               <line x1="16" y1="6" x2="16" y2="22"/>
             </svg>
           </div>
-          <h3>Pilihan Destinasi</h3>
-          <p>Banyak pilihan perjalanan menarik di seluruh Nusantara.</p>
+          <h3 data-i18n="why2Title">Pilihan Destinasi</h3>
+          <p data-i18n="why2Desc">Banyak pilihan perjalanan menarik di seluruh Nusantara.</p>
         </div>
 
         <div class="why-item">
@@ -514,8 +570,8 @@
               <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
             </svg>
           </div>
-          <h3>Pelayanan Ramah</h3>
-          <p>Tim support siap membantu kebutuhan perjalanan Anda.</p>
+          <h3 data-i18n="why3Title">Pelayanan Ramah</h3>
+          <p data-i18n="why3Desc">Tim support siap membantu kebutuhan perjalanan Anda.</p>
         </div>
 
         <div class="why-item">
@@ -526,8 +582,8 @@
               <path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>
             </svg>
           </div>
-          <h3>Harga Bersahabat</h3>
-          <p>Pilihan paket transparan sesuai kebutuhan dan anggaran.</p>
+          <h3 data-i18n="why4Title">Harga Bersahabat</h3>
+          <p data-i18n="why4Desc">Pilihan paket transparan sesuai kebutuhan dan anggaran.</p>
         </div>
 
         <div class="why-item">
@@ -540,8 +596,8 @@
               <path d="m9 16 2 2 4-4"/>
             </svg>
           </div>
-          <h3>Mudah &amp; Praktis</h3>
-          <p>Perencanaan perjalanan lebih sederhana dan tanpa ribet.</p>
+          <h3 data-i18n="why5Title">Mudah &amp; Praktis</h3>
+          <p data-i18n="why5Desc">Perencanaan perjalanan lebih sederhana dan tanpa ribet.</p>
         </div>
 
         <div class="why-item">
@@ -550,15 +606,15 @@
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
             </svg>
           </div>
-          <h3>Kenangan Berharga</h3>
-          <p>Setiap perjalanan punya cerita tersendiri yang tak terlupakan.</p>
+          <h3 data-i18n="why6Title">Kenangan Berharga</h3>
+          <p data-i18n="why6Desc">Setiap perjalanan punya cerita tersendiri yang tak terlupakan.</p>
         </div>
       </div>
     </div>
   </section>
 
   <footer id="kontak">
-    <p style="color: #ffd19c; font-weight: 600; font-size: 1.05rem; margin-bottom: 0.6rem;">
+    <p style="color: #ffd19c; font-weight: 600; font-size: 1.05rem; margin-bottom: 0.6rem;" data-i18n="footerTagline">
       Travelora &mdash; Menjelajah Dunia, Merajut Cerita.
     </p>
     <p style="margin-bottom: 0.4rem;">
@@ -566,7 +622,7 @@
       &nbsp;|&nbsp;
       Email: <a href="mailto:travelora.idn@gmail.com">travelora.idn@gmail.com</a>
     </p>
-    <p style="font-size: 0.9rem; color: #cbd5e1;">
+    <p style="font-size: 0.9rem; color: #cbd5e1;" data-i18n="footerCopy">
       &copy; 2026 Travelora. Jakarta Timur, Indonesia
     </p>
   </footer>
@@ -586,17 +642,17 @@
           <div id="modalPrice" class="modal-price">Rp 0</div>
           <p id="modalDesc"></p>
           <div class="modal-section">
-            <h4>Objek Wisata &amp; Dokumentasi</h4>
+            <h4 data-i18n="modalItineraryTitle">Objek Wisata &amp; Dokumentasi</h4>
             <div id="modalItinerary"></div>
           </div>
           <div class="inc-exc-grid">
-            <div class="modal-section" style="margin-top:0;"><h4>Include (Termasuk)</h4><ul id="modalInclude"></ul></div>
-            <div class="modal-section" style="margin-top:0;"><h4>Exclude (Tidak Termasuk)</h4><ul id="modalExclude"></ul></div>
+            <div class="modal-section" style="margin-top:0;"><h4 data-i18n="modalIncludeTitle">Include (Termasuk)</h4><ul id="modalInclude"></ul></div>
+            <div class="modal-section" style="margin-top:0;"><h4 data-i18n="modalExcludeTitle">Exclude (Tidak Termasuk)</h4><ul id="modalExclude"></ul></div>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" onclick="tutupDetail()">Tutup</button>
-          <button type="button" class="btn" onclick="tampilkanFormBooking()">Lanjut Booking</button>
+          <button type="button" class="btn btn-secondary" onclick="tutupDetail()" data-i18n="btnClose">Tutup</button>
+          <button type="button" class="btn" onclick="tampilkanFormBooking()" data-i18n="btnProceed">Lanjut Booking</button>
         </div>
       </div>
 
@@ -607,76 +663,87 @@
             <h4 id="bookingPackageName">Nama Paket</h4>
             <p id="bookingUnitPrice" style="font-size: 0.9rem; color: #475569;">Harga mulai dari: Rp 0 / pax</p>
             <div id="bookingAddonSummary" class="summary-breakdown" style="display: none;"></div>
-            <div class="summary-total">Estimasi Paket Dasar: <span id="bookingTotal">Rp 0</span></div>
+            <div class="summary-total"><span data-i18n="summaryTotalLabel">Estimasi Paket Dasar:</span> <span id="bookingTotal">Rp 0</span></div>
           </div>
 
           <div class="form-grid">
             <div class="form-group">
-              <label for="namaPemesan">Nama Lengkap *</label>
-              <input type="text" id="namaPemesan" placeholder="Sesuai KTP / Passport" required>
+              <label for="namaPemesan" data-i18n="lblName">Nama Lengkap *</label>
+              <input type="text" id="namaPemesan" data-i18n-placeholder="phName" placeholder="Sesuai KTP / Passport" required>
             </div>
             <div class="form-group">
-              <label for="idIdentitas">No. KTP / Passport *</label>
-              <input type="text" id="idIdentitas" placeholder="Contoh: 3175xxxxxxxxxxxx" required>
+              <label for="idIdentitas" data-i18n="lblId">No. KTP / Passport *</label>
+              <input type="text" id="idIdentitas" data-i18n-placeholder="phId" placeholder="Contoh: 3175xxxxxxxxxxxx" required>
             </div>
             <div class="form-group">
-              <label for="noWA">Nomor WhatsApp *</label>
-              <input type="tel" id="noWA" placeholder="Contoh: 081234567890" required>
+              <label for="noWA" data-i18n="lblWa">Nomor WhatsApp *</label>
+              <input type="tel" id="noWA" data-i18n-placeholder="phWa" placeholder="Contoh: 081234567890" required>
             </div>
             <div class="form-group">
-              <label for="emailPemesan">Email *</label>
-              <input type="email" id="emailPemesan" placeholder="contoh@email.com" required>
+              <label for="emailPemesan" data-i18n="lblEmail">Email *</label>
+              <input type="email" id="emailPemesan" data-i18n-placeholder="phEmail" placeholder="contoh@email.com" required>
             </div>
             <div class="form-group full">
-              <label for="durasiPaket">Pilih Durasi Paket *</label>
+              <label for="durasiPaket" data-i18n="lblDuration">Pilih Durasi Paket *</label>
               <select id="durasiPaket" onchange="hitungTglPulang(); hitungTotal();" required>
-                <option value="2H1M" data-hari="1">2H1M (2 Hari 1 Malam)</option>
-                <option value="3H2M" data-hari="2">3H2M (3 Hari 2 Malam)</option>
-                <option value="4H3M" data-hari="3">4H3M (4 Hari 3 Malam)</option>
-                <option value="5H4M" data-hari="4">5H4M (5 Hari 4 Malam)</option>
-                <option value="Custom" data-hari="0">Custom (Atur tanggal sendiri)</option>
+                <option value="2H1M" data-hari="1" data-id="2H1M (2 Hari 1 Malam)" data-en="2D1N (2 Days 1 Night)">2H1M (2 Hari 1 Malam)</option>
+                <option value="3H2M" data-hari="2" data-id="3H2M (3 Hari 2 Malam)" data-en="3D2N (3 Days 2 Nights)">3H2M (3 Hari 2 Malam)</option>
+                <option value="4H3M" data-hari="3" data-id="4H3M (4 Hari 3 Malam)" data-en="4D3N (4 Days 3 Nights)">4H3M (4 Hari 3 Malam)</option>
+                <option value="5H4M" data-hari="4" data-id="5H4M (5 Hari 4 Malam)" data-en="5D4N (5 Days 4 Nights)">5H4M (5 Hari 4 Malam)</option>
+                <option value="Custom" data-hari="0" data-id="Custom (Atur tanggal sendiri)" data-en="Custom (Set your own dates)">Custom (Atur tanggal sendiri)</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="tglBerangkat">Tanggal Keberangkatan *</label>
+              <label for="tglBerangkat" data-i18n="lblDepart">Tanggal Keberangkatan *</label>
               <input type="date" id="tglBerangkat" onchange="hitungTglPulang()" required>
             </div>
             <div class="form-group">
-              <label for="tglPulang">Tanggal Kepulangan *</label>
+              <label for="tglPulang" data-i18n="lblReturn">Tanggal Kepulangan *</label>
               <input type="date" id="tglPulang" required>
             </div>
             <div class="form-group full">
-              <label for="jumlahPax">Jumlah Peserta (Pax) *</label>
+              <label for="jumlahPax" data-i18n="lblPax">Jumlah Peserta (Pax) *</label>
               <input type="number" id="jumlahPax" min="1" max="50" value="1" oninput="hitungTotal()" required>
+            </div>
+
+            <!-- MENU UPGRADE HOTEL / VILLA (OPSIONAL) -->
+            <div class="form-group full">
+              <label for="pilihanHotel" data-i18n="lblHotel">Pilihan Akomodasi / Upgrade Hotel (Opsional)</label>
+              <select id="pilihanHotel" onchange="hitungTotal()">
+                <option value="Hotel Bintang 3 (Default)" data-id="Hotel Bintang 3 (Default — Termasuk Paket)" data-en="3-Star Hotel (Default — Included in Package)">Hotel Bintang 3 (Default — Termasuk Paket)</option>
+                <option value="Hotel Bintang 4 (Upgrade)" data-id="Hotel Bintang 4 (Upgrade — Konfirmasi via WA)" data-en="4-Star Hotel (Upgrade — Confirm via WA)">Hotel Bintang 4 (Upgrade — Konfirmasi via WA)</option>
+                <option value="Hotel Bintang 5 (Upgrade)" data-id="Hotel Bintang 5 (Upgrade — Konfirmasi via WA)" data-en="5-Star Hotel (Upgrade — Confirm via WA)">Hotel Bintang 5 (Upgrade — Konfirmasi via WA)</option>
+                <option value="Villa (Upgrade)" data-id="Villa (Upgrade — Konfirmasi via WA)" data-en="Villa (Upgrade — Confirm via WA)">Villa (Upgrade — Konfirmasi via WA)</option>
+              </select>
             </div>
           </div>
 
           <!-- CUSTOM ADD-ON (UPGRADE EXCLUDE KE INCLUDE) -->
           <div class="addon-box">
-            <div class="addon-title">Custom Tambahan (Upgrade Exclude ke Include)</div>
-            <div class="addon-subtitle">Centang jika ingin menambahkan layanan di bawah ini ke dalam paket. Biaya tambahan akan dikonfirmasi langsung oleh admin via WhatsApp.</div>
+            <div class="addon-title" data-i18n="addonTitle">Custom Tambahan (Upgrade Exclude ke Include)</div>
+            <div class="addon-subtitle" data-i18n="addonSub">Centang jika ingin menambahkan layanan di bawah ini ke dalam paket. Biaya tambahan akan dikonfirmasi langsung oleh admin via WhatsApp.</div>
             <div id="addonList"></div>
           </div>
 
           <div class="form-grid">
             <div class="form-group full">
-              <label for="alamatPemesan">Alamat Pemesan *</label>
-              <textarea id="alamatPemesan" rows="2" placeholder="Masukkan alamat lengkap sesuai domisili / KTP" required></textarea>
+              <label for="alamatPemesan" data-i18n="lblAddress">Alamat Pemesan *</label>
+              <textarea id="alamatPemesan" rows="2" data-i18n-placeholder="phAddress" placeholder="Masukkan alamat lengkap sesuai domisili / KTP" required></textarea>
             </div>
             <div class="form-group full">
-              <label for="catatanKhusus">Catatan / Permintaan Khusus (Opsional)</label>
-              <textarea id="catatanKhusus" rows="2" placeholder="Contoh: request kamar twin bed, makanan halal, dll."></textarea>
+              <label for="catatanKhusus" data-i18n="lblNotes">Catatan / Permintaan Khusus (Opsional)</label>
+              <textarea id="catatanKhusus" rows="2" data-i18n-placeholder="phNotes" placeholder="Contoh: request kamar twin bed, makanan halal, dll."></textarea>
             </div>
           </div>
 
-          <p class="booking-note">
-            *Setelah menekan <strong>Konfirmasi &amp; Kirim Booking</strong>, ID Booking akan dibuat otomatis dan pesanan Anda akan diteruskan ke WhatsApp Admin Travelora untuk konfirmasi ketersediaan &amp; total harga akhir sesuai durasi pilihan.
+          <p class="booking-note" data-i18n="bookingNote">
+            *Setelah menekan <strong>Konfirmasi &amp; Kirim Booking</strong>, ID Booking akan dibuat otomatis dan pesanan Anda akan diteruskan ke WhatsApp Admin Travelora untuk konfirmasi ketersediaan &amp; total harga akhir sesuai durasi, tipe hotel, serta tambahan pilihan.
           </p>
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" onclick="kembaliKeDetail()">Kembali</button>
-          <button type="submit" class="btn">Konfirmasi &amp; Kirim Booking</button>
+          <button type="button" class="btn btn-secondary" onclick="kembaliKeDetail()" data-i18n="btnBack">Kembali</button>
+          <button type="submit" class="btn" data-i18n="btnConfirmWA">Konfirmasi &amp; Kirim Booking</button>
         </div>
       </form>
     </div>
@@ -684,23 +751,182 @@
 
   <script>
     const nomorWA = "6281805440074";
+    let currentLang = localStorage.getItem("travelora_lang") || "id";
+    let kodePaketAktif = null;
     let paketAktif = null;
 
-    const opsiPesawat = ["Berangkat saja", "Pulang saja", "PP (Pulang-Pergi)"];
-    const opsiMakan = ["Sarapan saja", "Makan siang & makan malam", "3x sehari (Fullboard)"];
+    const i18n = {
+      id: {
+        pageTitle: "Travelora - Menjelajah Dunia, Merajut Cerita",
+        navAbout: "Tentang",
+        navPackages: "Paket Wisata",
+        navWhy: "Keunggulan",
+        navContact: "Kontak",
+        heroTagline: "Menjelajah Dunia, Merajut Cerita.",
+        heroTitle: "Jelajahi Keindahan Nusantara Tanpa Ribet",
+        heroSub: "Open Trip & Private Tour dengan fasilitas terbaik, pemandu berpengalaman, dan harga transparan.",
+        heroBtn: "Lihat Paket Pilihan",
+        aboutTitle: "Tentang Travelora",
+        aboutDesc: "Travelora hadir sebagai teman perjalanan yang membawa setiap orang lebih dekat dengan keindahan dunia. Kami percaya bahwa setiap sudut sebuah tempat memiliki cerita dan sejarah yang berbeda. Hingga setiap perjalanan memiliki makna, dan pengalaman yang layak menjadi sebuah kenangan.",
+        aboutQuote: "\u201CBukan sekadar perjalanan, melainkan cerita yang akan selalu dikenang.\u201D",
+        officeLabel: "Alamat Kantor",
+        foundersTitle: "Tim Founder",
+        packagesTitle: "Paket Wisata Populer",
+        cardBaliDesc: "Ubud, Kintamani, Nusa Penida, Hotel Bintang 3 & Transport AC.",
+        cardBaliPrice: "Mulai Rp 1.850.000 / pax",
+        cardBajoDesc: "Pulau Padar, Pink Beach, Pulau Komodo, Kapal Phinisi AC & Hotel Bintang 3.",
+        cardBajoPrice: "Mulai Rp 2.750.000 / pax",
+        cardBromoDesc: "Jeep Bromo, Penanjakan, Kawah Bromo, Pasir Berbisik, Wisata Apel & Hotel Bintang 3.",
+        cardBromoPrice: "Mulai Rp 950.000 / pax",
+        cardDurationNote: "Pilihan durasi tersedia saat pemesanan",
+        btnDetails: "Lihat Detail",
+        btnBook: "Pesan Sekarang",
+        whyTitle: "Kenapa Harus Travelora?",
+        whySubtitle: "Teman terbaik untuk setiap perjalanan Anda.",
+        why1Title: "Aman & Terpercaya",
+        why1Desc: "Kenyamanan dan kepercayaan menjadi prioritas utama kami.",
+        why2Title: "Pilihan Destinasi",
+        why2Desc: "Banyak pilihan perjalanan menarik di seluruh Nusantara.",
+        why3Title: "Pelayanan Ramah",
+        why3Desc: "Tim support siap membantu kebutuhan perjalanan Anda.",
+        why4Title: "Harga Bersahabat",
+        why4Desc: "Pilihan paket transparan sesuai kebutuhan dan anggaran.",
+        why5Title: "Mudah & Praktis",
+        why5Desc: "Perencanaan perjalanan lebih sederhana dan tanpa ribet.",
+        why6Title: "Kenangan Berharga",
+        why6Desc: "Setiap perjalanan punya cerita tersendiri yang tak terlupakan.",
+        footerTagline: "Travelora \u2014 Menjelajah Dunia, Merajut Cerita.",
+        footerCopy: "\u00A9 2026 Travelora. Jakarta Timur, Indonesia",
+        modalItineraryTitle: "Objek Wisata & Dokumentasi",
+        modalIncludeTitle: "Include (Termasuk)",
+        modalExcludeTitle: "Exclude (Tidak Termasuk)",
+        btnClose: "Tutup",
+        btnProceed: "Lanjut Booking",
+        btnBack: "Kembali",
+        btnConfirmWA: "Konfirmasi & Kirim Booking",
+        summaryTotalLabel: "Estimasi Paket Dasar:",
+        lblName: "Nama Lengkap *",
+        phName: "Sesuai KTP / Passport",
+        lblId: "No. KTP / Passport *",
+        phId: "Contoh: 3175xxxxxxxxxxxx",
+        lblWa: "Nomor WhatsApp *",
+        phWa: "Contoh: 081234567890",
+        lblEmail: "Email *",
+        phEmail: "contoh@email.com",
+        lblDuration: "Pilih Durasi Paket *",
+        lblDepart: "Tanggal Keberangkatan *",
+        lblReturn: "Tanggal Kepulangan *",
+        lblPax: "Jumlah Peserta (Pax) *",
+        lblHotel: "Pilihan Akomodasi / Upgrade Hotel (Opsional)",
+        addonTitle: "Custom Tambahan (Upgrade Exclude ke Include)",
+        addonSub: "Centang jika ingin menambahkan layanan di bawah ini ke dalam paket. Biaya tambahan akan dikonfirmasi langsung oleh admin via WhatsApp.",
+        addonBadge: "Konfirmasi via WA",
+        lblAddress: "Alamat Pemesan *",
+        phAddress: "Masukkan alamat lengkap sesuai domisili / KTP",
+        lblNotes: "Catatan / Permintaan Khusus (Opsional)",
+        phNotes: "Contoh: request kamar twin bed, makanan halal, dll.",
+        bookingNote: "*Setelah menekan <strong>Konfirmasi &amp; Kirim Booking</strong>, ID Booking akan dibuat otomatis dan pesanan Anda akan diteruskan ke WhatsApp Admin Travelora untuk konfirmasi ketersediaan &amp; total harga akhir sesuai durasi, tipe hotel, serta tambahan pilihan."
+      },
+      en: {
+        pageTitle: "Travelora - Explore the World, Weave Stories",
+        navAbout: "About",
+        navPackages: "Packages",
+        navWhy: "Why Us",
+        navContact: "Contact",
+        heroTagline: "Explore the World, Weave Stories.",
+        heroTitle: "Explore the Beauty of Indonesia Hassle-Free",
+        heroSub: "Open Trip & Private Tour with the best facilities, experienced guides, and transparent pricing.",
+        heroBtn: "View Tour Packages",
+        aboutTitle: "About Travelora",
+        aboutDesc: "Travelora is here as a travel companion that brings everyone closer to the beauty of the world. We believe that every corner of a place holds its own unique story and history. So that every journey carries meaning, and every experience becomes a cherished memory.",
+        aboutQuote: "\u201CNot just a journey, but a story that will always be remembered.\u201D",
+        officeLabel: "Office Address",
+        foundersTitle: "Founder Team",
+        packagesTitle: "Popular Tour Packages",
+        cardBaliDesc: "Ubud, Kintamani, Nusa Penida, 3-Star Hotel & AC Transport.",
+        cardBaliPrice: "From IDR 1,850,000 / pax",
+        cardBajoDesc: "Padar Island, Pink Beach, Komodo Island, AC Phinisi Boat & 3-Star Hotel.",
+        cardBajoPrice: "From IDR 2,750,000 / pax",
+        cardBromoDesc: "Bromo Jeep, Penanjakan, Bromo Crater, Whispering Sand, Apple Picking & 3-Star Hotel.",
+        cardBromoPrice: "From IDR 950,000 / pax",
+        cardDurationNote: "Duration options available during booking",
+        btnDetails: "View Details",
+        btnBook: "Book Now",
+        whyTitle: "Why Choose Travelora?",
+        whySubtitle: "The best companion for every journey you take.",
+        why1Title: "Safe & Trusted",
+        why1Desc: "Your comfort and trust are always our top priorities.",
+        why2Title: "Curated Destinations",
+        why2Desc: "Wide selections of exciting trips across the archipelago.",
+        why3Title: "Friendly Service",
+        why3Desc: "Our support team is ready to assist your travel needs.",
+        why4Title: "Fair Pricing",
+        why4Desc: "Transparent package options tailored to your budget.",
+        why5Title: "Easy & Practical",
+        why5Desc: "Simpler travel planning without the hassle.",
+        why6Title: "Lasting Memories",
+        why6Desc: "Every trip has its own unforgettable story.",
+        footerTagline: "Travelora \u2014 Explore the World, Weave Stories.",
+        footerCopy: "\u00A9 2026 Travelora. East Jakarta, Indonesia",
+        modalItineraryTitle: "Attractions & Gallery",
+        modalIncludeTitle: "Included",
+        modalExcludeTitle: "Excluded",
+        btnClose: "Close",
+        btnProceed: "Proceed to Booking",
+        btnBack: "Back",
+        btnConfirmWA: "Confirm & Send Booking",
+        summaryTotalLabel: "Estimated Base Price:",
+        lblName: "Full Name *",
+        phName: "As shown on ID / Passport",
+        lblId: "ID Card / Passport No. *",
+        phId: "Example: 3175xxxxxxxxxxxx",
+        lblWa: "WhatsApp Number *",
+        phWa: "Example: +6281234567890",
+        lblEmail: "Email *",
+        phEmail: "example@email.com",
+        lblDuration: "Select Tour Duration *",
+        lblDepart: "Departure Date *",
+        lblReturn: "Return Date *",
+        lblPax: "Number of Guests (Pax) *",
+        lblHotel: "Accommodation / Hotel Upgrade (Optional)",
+        addonTitle: "Custom Add-ons (Upgrade Excluded to Included)",
+        addonSub: "Check any items below to include them in your package. Additional costs will be confirmed directly via WhatsApp.",
+        addonBadge: "Confirm via WA",
+        lblAddress: "Address *",
+        phAddress: "Enter your full residential address",
+        lblNotes: "Notes / Special Requests (Optional)",
+        phNotes: "Example: twin bed request, halal meals, etc.",
+        bookingNote: "*After clicking <strong>Confirm &amp; Send Booking</strong>, a Booking ID will be generated automatically and your order will be sent to Travelora Admin WhatsApp for availability &amp; final price confirmation based on duration, hotel tier, and add-ons."
+      }
+    };
+
+    const opsiPesawat = {
+      id: ["Berangkat saja", "Pulang saja", "PP (Pulang-Pergi)"],
+      en: ["Departure only", "Return only", "Round-trip"]
+    };
+    const opsiMakan = {
+      id: ["Sarapan saja", "Makan siang & makan malam", "3x sehari (Fullboard)"],
+      en: ["Breakfast only", "Lunch & dinner", "3 meals a day (Fullboard)"]
+    };
 
     const dataPaket = {
       bali: {
         nama: "Explore Bali",
         durasiDefault: "3H2M",
-        kategori: "Wisata Budaya, Alam & Bahari",
         hargaAngka: 1850000,
-        harga: "Mulai Rp 1.850.000 / pax",
-        deskripsi: "Paket liburan lengkap menikmati Ubud, Kintamani, dan Nusa Penida dengan hotel bintang 3. Durasi perjalanan fleksibel dapat dipilih saat pemesanan.",
+        kategori: { id: "Wisata Budaya, Alam & Bahari", en: "Culture, Nature & Marine Tour" },
+        harga: { id: "Mulai Rp 1.850.000 / pax", en: "From IDR 1,850,000 / pax" },
+        deskripsi: {
+          id: "Paket liburan lengkap menikmati Ubud, Kintamani, dan Nusa Penida dengan minimal Hotel Bintang 3. Durasi perjalanan & upgrade akomodasi dapat dipilih saat pemesanan.",
+          en: "Complete holiday package exploring Ubud, Kintamani, and Nusa Penida with a minimum 3-Star Hotel. Duration and hotel upgrades can be selected during booking."
+        },
         itinerary: [
           {
             judul: "Ubud - Kintamani",
-            kegiatan: "Penjemputan Bandara -> Area Ubud -> Makan siang Kintamani -> Check-in hotel.",
+            kegiatan: {
+              id: "Penjemputan Bandara -> Area Ubud -> Makan siang Kintamani -> Check-in hotel.",
+              en: "Airport pickup -> Ubud area -> Kintamani lunch -> Hotel check-in."
+            },
             foto: [
               { label: "Ubud", url: "images/ubud.jpg" },
               { label: "Kintamani", url: "images/kintamani.jpg" }
@@ -708,93 +934,161 @@
           },
           {
             judul: "Tour Nusa Penida",
-            kegiatan: "Fast boat dari Sanur -> Kelingking Beach, Broken Beach, Crystal Bay -> Kembali ke hotel.",
-            foto: [
-              { label: "Nusa Penida", url: "images/nusa penida.jpg" }
-            ]
+            kegiatan: {
+              id: "Fast boat dari Sanur -> Kelingking Beach, Broken Beach, Crystal Bay -> Kembali ke hotel.",
+              en: "Fast boat from Sanur -> Kelingking Beach, Broken Beach, Crystal Bay -> Return to hotel."
+            },
+            foto: [{ label: "Nusa Penida", url: "images/nusa penida.jpg" }]
           },
           {
-            judul: "Oleh-oleh & Kepulangan",
-            kegiatan: "Sarapan & check-out -> Belanja oleh-oleh -> Pengantaran ke Bandara Ngurah Rai.",
-            foto: [
-              { label: "Ubud & Bali", url: "images/ubud.jpg" }
-            ]
+            judul: { id: "Oleh-oleh & Kepulangan", en: "Souvenirs & Departure" },
+            kegiatan: {
+              id: "Sarapan & check-out -> Belanja oleh-oleh -> Pengantaran ke Bandara Ngurah Rai.",
+              en: "Breakfast & check-out -> Souvenir shopping -> Drop-off at Ngurah Rai Airport."
+            },
+            foto: [{ label: "Ubud & Bali", url: "images/ubud.jpg" }]
           }
         ],
-        include: ["Hotel bintang 3 + sarapan", "Transportasi AC + driver/guide", "Tiket fast boat PP Nusa Penida", "Tiket masuk objek wisata"],
-        exclude: ["Tiket pesawat PP", "Makan di luar program", "Tip driver/guide (sukarela)"],
+        include: {
+          id: ["Hotel bintang 3 + sarapan", "Transportasi AC + driver/guide", "Tiket fast boat PP Nusa Penida", "Tiket masuk objek wisata"],
+          en: ["3-star hotel + breakfast", "AC transport + driver/guide", "Round-trip fast boat to Nusa Penida", "Entrance tickets to attractions"]
+        },
+        exclude: {
+          id: ["Tiket pesawat PP", "Makan di luar program", "Tip driver/guide (sukarela)"],
+          en: ["Round-trip flight tickets", "Meals outside the itinerary", "Driver/guide tips (voluntary)"]
+        },
         addons: [
-          { id: "bali-pesawat", nama: "Tiket pesawat", opsi: opsiPesawat },
-          { id: "bali-makan", nama: "Makan di luar program", opsi: opsiMakan },
-          { id: "bali-tip", nama: "Tip driver / guide" }
+          { id: "bali-pesawat", nama: { id: "Tiket pesawat", en: "Flight tickets" }, opsi: opsiPesawat },
+          { id: "bali-makan", nama: { id: "Makan di luar program", en: "Additional meals" }, opsi: opsiMakan },
+          { id: "bali-tip", nama: { id: "Tip driver / guide", en: "Driver / guide tip" } }
         ]
       },
       bajo: {
         nama: "Sailing Labuan Bajo",
         durasiDefault: "3H2M",
-        kategori: "Liveaboard / Wisata Bahari",
         hargaAngka: 2750000,
-        harga: "Mulai Rp 2.750.000 / pax",
-        deskripsi: "Berlayar dan menginap di kapal Phinisi AC menyusuri Taman Nasional Komodo. Durasi perjalanan fleksibel dapat dipilih saat pemesanan.",
+        kategori: { id: "Liveaboard / Wisata Bahari", en: "Liveaboard / Marine Tour" },
+        harga: { id: "Mulai Rp 2.750.000 / pax", en: "From IDR 2,750,000 / pax" },
+        deskripsi: {
+          id: "Berlayar di kapal Phinisi AC menyusuri Taman Nasional Komodo dengan fasilitas minimal Hotel Bintang 3. Durasi perjalanan & upgrade akomodasi dapat dipilih saat pemesanan.",
+          en: "Sail aboard an AC Phinisi boat across Komodo National Park with a minimum 3-Star Hotel. Duration and hotel upgrades can be selected during booking."
+        },
         itinerary: [
           {
             judul: "Kelor - Manjarite - Kalong",
-            kegiatan: "Trekking Pulau Kelor -> Snorkeling Manjarite -> Sunset di Pulau Kalong.",
-            foto: [
-              { label: "Kapal Phinisi", url: "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=500&q=80" }
-            ]
+            kegiatan: {
+              id: "Trekking Pulau Kelor -> Snorkeling Manjarite -> Sunset di Pulau Kalong.",
+              en: "Kelor Island trekking -> Manjarite snorkeling -> Sunset at Kalong Island."
+            },
+            foto: [{ label: "Phinisi Boat", url: "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=500&q=80" }]
           },
           {
             judul: "Padar - Pink Beach - Komodo",
-            kegiatan: "Sunrise Pulau Padar -> Pink Beach -> Bertemu Komodo -> Manta Point.",
-            foto: [
-              { label: "Pulau Padar", url: "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=500&q=80" }
-            ]
+            kegiatan: {
+              id: "Sunrise Pulau Padar -> Pink Beach -> Bertemu Komodo -> Manta Point.",
+              en: "Padar Island sunrise -> Pink Beach -> Meet Komodo dragons -> Manta Point."
+            },
+            foto: [{ label: "Padar Island", url: "https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=500&q=80" }]
           }
         ],
-        include: ["Kabin Phinisi AC", "Makan 3x sehari di kapal", "Alat snorkeling & dokumentasi"],
-        exclude: ["Tiket pesawat PP", "Tiket masuk TN Komodo", "Tip kru kapal"],
+        include: {
+          id: ["Kabin Phinisi AC & Hotel bintang 3", "Makan 3x sehari di kapal", "Alat snorkeling & dokumentasi"],
+          en: ["AC Phinisi cabin & 3-star hotel", "3 meals a day on board", "Snorkeling gear & documentation"]
+        },
+        exclude: {
+          id: ["Tiket pesawat PP", "Tiket masuk TN Komodo", "Tip kru kapal"],
+          en: ["Round-trip flight tickets", "Komodo National Park entrance fee", "Boat crew tips"]
+        },
         addons: [
-          { id: "bajo-pesawat", nama: "Tiket pesawat", opsi: opsiPesawat },
-          { id: "bajo-tnk", nama: "Tiket masuk TN Komodo" },
-          { id: "bajo-tip", nama: "Tip kru kapal" }
+          { id: "bajo-pesawat", nama: { id: "Tiket pesawat", en: "Flight tickets" }, opsi: opsiPesawat },
+          { id: "bajo-tnk", nama: { id: "Tiket masuk TN Komodo", en: "Komodo National Park ticket" } },
+          { id: "bajo-tip", nama: { id: "Tip kru kapal", en: "Boat crew tip" } }
         ]
       },
       bromo: {
         nama: "Sunrise Bromo & Malang",
         durasiDefault: "2H1M",
-        kategori: "Wisata Pegunungan",
         hargaAngka: 950000,
-        harga: "Mulai Rp 950.000 / pax",
-        deskripsi: "Mengejar golden sunrise di Bromo naik Jeep 4x4 dan wisata petik apel di Malang. Durasi perjalanan fleksibel dapat dipilih saat pemesanan.",
+        kategori: { id: "Wisata Pegunungan", en: "Mountain Tour" },
+        harga: { id: "Mulai Rp 950.000 / pax", en: "From IDR 950,000 / pax" },
+        deskripsi: {
+          id: "Mengejar golden sunrise di Bromo naik Jeep 4x4 dan wisata petik apel di Malang dengan minimal Hotel Bintang 3. Durasi perjalanan & upgrade akomodasi dapat dipilih saat pemesanan.",
+          en: "Chase the golden sunrise at Mount Bromo by 4x4 Jeep and enjoy apple picking in Malang with a minimum 3-Star Hotel. Duration and hotel upgrades can be selected during booking."
+        },
         itinerary: [
           {
             judul: "Malang - Bromo",
-            kegiatan: "Penjemputan Malang -> Wisata petik apel -> Menuju penginapan Bromo.",
-            foto: [
-              { label: "Petik Apel", url: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=500&q=80" }
-            ]
+            kegiatan: {
+              id: "Penjemputan Malang -> Wisata petik apel -> Menuju hotel di Bromo.",
+              en: "Malang pickup -> Apple picking tour -> Transfer to hotel in Bromo."
+            },
+            foto: [{ label: "Apple Picking", url: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=500&q=80" }]
           },
           {
-            judul: "Sunrise Bromo - Pulang",
-            kegiatan: "Jeep 4x4 ke Penanjakan -> Kawah Bromo -> Pasir Berbisik -> Pulang ke Malang.",
-            foto: [
-              { label: "Sunrise Bromo", url: "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=500&q=80" }
-            ]
+            judul: { id: "Sunrise Bromo - Pulang", en: "Bromo Sunrise - Return" },
+            kegiatan: {
+              id: "Jeep 4x4 ke Penanjakan -> Kawah Bromo -> Pasir Berbisik -> Pulang ke Malang.",
+              en: "4x4 Jeep to Penanjakan -> Bromo Crater -> Whispering Sand -> Return to Malang."
+            },
+            foto: [{ label: "Sunrise Bromo", url: "https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=500&q=80" }]
           }
         ],
-        include: ["Transportasi AC & Jeep 4x4", "Tiket masuk Bromo (WNI)", "Penginapan"],
-        exclude: ["Tiket kereta/pesawat PP", "Sewa jaket/kuda", "Makan di luar paket"],
+        include: {
+          id: ["Transportasi AC & Jeep 4x4", "Tiket masuk Bromo (WNI)", "Hotel bintang 3"],
+          en: ["AC transport & 4x4 Jeep", "Bromo entrance ticket", "3-star hotel"]
+        },
+        exclude: {
+          id: ["Tiket kereta/pesawat PP", "Sewa jaket/kuda", "Makan di luar paket"],
+          en: ["Round-trip train/flight tickets", "Jacket/horse rental", "Meals outside package"]
+        },
         addons: [
-          { id: "bromo-tiket", nama: "Tiket kereta / pesawat", opsi: opsiPesawat },
-          { id: "bromo-sewa", nama: "Sewa jaket / kuda" },
-          { id: "bromo-makan", nama: "Makan di luar paket", opsi: opsiMakan }
+          { id: "bromo-tiket", nama: { id: "Tiket kereta / pesawat", en: "Train / flight tickets" }, opsi: opsiPesawat },
+          { id: "bromo-sewa", nama: { id: "Sewa jaket / kuda", en: "Jacket / horse rental" } },
+          { id: "bromo-makan", nama: { id: "Makan di luar paket", en: "Additional meals" }, opsi: opsiMakan }
         ]
       }
     };
 
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("travelora_lang", lang);
+      document.documentElement.lang = lang;
+      document.title = i18n[lang].pageTitle;
+
+      document.getElementById("btn-id").classList.toggle("active", lang === "id");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang][key] !== undefined) {
+          el.innerHTML = i18n[lang][key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (i18n[lang][key] !== undefined) {
+          el.placeholder = i18n[lang][key];
+        }
+      });
+
+      document.querySelectorAll("#durasiPaket option, #pilihanHotel option").forEach(opt => {
+        if (opt.dataset[lang]) opt.textContent = opt.dataset[lang];
+      });
+
+      // Jika modal sedang terbuka, refresh isinya sesuai bahasa baru
+      if (document.getElementById("detailModal").classList.contains("active") && kodePaketAktif) {
+        const sedangBooking = document.getElementById("stepBooking").style.display === "block";
+        renderDetail(kodePaketAktif);
+        if (sedangBooking) {
+          renderAddonList();
+          hitungTotal();
+        }
+      }
+    }
+
     function formatRupiah(angka) {
-      return "Rp " + angka.toLocaleString("id-ID");
+      return (currentLang === "en" ? "IDR " : "Rp ") + angka.toLocaleString(currentLang === "en" ? "en-US" : "id-ID");
     }
 
     function buatIdBooking() {
@@ -807,24 +1101,31 @@
       return "TRV-" + tgl + "-" + acak;
     }
 
-    function bukaDetail(kode) {
+    function renderDetail(kode) {
       const p = dataPaket[kode];
       if (!p) return;
+      kodePaketAktif = kode;
       paketAktif = p;
 
       document.getElementById("modalTitle").textContent = p.nama;
-      document.getElementById("modalCategory").textContent = p.kategori;
-      document.getElementById("modalPrice").textContent = p.harga;
-      document.getElementById("modalDesc").textContent = p.deskripsi;
-      document.getElementById("modalItinerary").innerHTML = p.itinerary.map(item =>
-        '<div class="itinerary-card"><h5>' + item.judul + '</h5><p>' + item.kegiatan + '</p>' +
-        '<div class="itinerary-gallery">' + item.foto.map(f =>
-          '<div class="gallery-item"><img src="' + f.url + '" alt="' + f.label + '"><div class="gallery-caption">' + f.label + '</div></div>'
-        ).join("") + '</div></div>'
-      ).join("");
-      document.getElementById("modalInclude").innerHTML = p.include.map(i => "<li>" + i + "</li>").join("");
-      document.getElementById("modalExclude").innerHTML = p.exclude.map(e => "<li>" + e + "</li>").join("");
+      document.getElementById("modalCategory").textContent = p.kategori[currentLang];
+      document.getElementById("modalPrice").textContent = p.harga[currentLang];
+      document.getElementById("modalDesc").textContent = p.deskripsi[currentLang];
+      document.getElementById("modalItinerary").innerHTML = p.itinerary.map(item => {
+        const judul = typeof item.judul === "string" ? item.judul : item.judul[currentLang];
+        return (
+          '<div class="itinerary-card"><h5>' + judul + '</h5><p>' + item.kegiatan[currentLang] + '</p>' +
+          '<div class="itinerary-gallery">' + item.foto.map(f =>
+            '<div class="gallery-item"><img src="' + f.url + '" alt="' + f.label + '"><div class="gallery-caption">' + f.label + '</div></div>'
+          ).join("") + '</div></div>'
+        );
+      }).join("");
+      document.getElementById("modalInclude").innerHTML = p.include[currentLang].map(i => "<li>" + i + "</li>").join("");
+      document.getElementById("modalExclude").innerHTML = p.exclude[currentLang].map(e => "<li>" + e + "</li>").join("");
+    }
 
+    function bukaDetail(kode) {
+      renderDetail(kode);
       document.getElementById("stepDetail").style.display = "block";
       document.getElementById("stepBooking").style.display = "none";
       document.getElementById("detailModal").classList.add("active");
@@ -835,20 +1136,15 @@
       tampilkanFormBooking();
     }
 
-    function tampilkanFormBooking() {
+    function renderAddonList() {
       if (!paketAktif) return;
-      document.getElementById("modalTitle").textContent = "Form Pemesanan - " + paketAktif.nama;
-      document.getElementById("bookingPackageName").textContent = paketAktif.nama;
-      document.getElementById("bookingUnitPrice").textContent = "Harga mulai dari: " + formatRupiah(paketAktif.hargaAngka) + " / pax (durasi " + paketAktif.durasiDefault + ")";
-
-      document.getElementById("durasiPaket").value = paketAktif.durasiDefault || "3H2M";
-
       const addonContainer = document.getElementById("addonList");
       addonContainer.innerHTML = (paketAktif.addons || []).map(a => {
+        const nama = a.nama[currentLang];
         const selectHtml = a.opsi
           ? '<div class="addon-select-wrap" id="wrap-' + a.id + '">' +
               '<select class="addon-select" id="select-' + a.id + '">' +
-                a.opsi.map(o => '<option value="' + o + '">' + o + '</option>').join("") +
+                a.opsi[currentLang].map(o => '<option value="' + o + '">' + o + '</option>').join("") +
               '</select>' +
             '</div>'
           : '';
@@ -856,16 +1152,30 @@
           '<div class="addon-item">' +
             '<label class="addon-row">' +
               '<span class="addon-left">' +
-                '<input type="checkbox" class="addon-checkbox" data-id="' + a.id + '" data-nama="' + a.nama + '" onchange="toggleAddonOpsi(this)">' +
-                '<span>' + a.nama + '</span>' +
+                '<input type="checkbox" class="addon-checkbox" data-id="' + a.id + '" data-nama="' + nama + '" onchange="toggleAddonOpsi(this)">' +
+                '<span>' + nama + '</span>' +
               '</span>' +
-              '<span class="addon-badge">Konfirmasi via WA</span>' +
+              '<span class="addon-badge">' + i18n[currentLang].addonBadge + '</span>' +
             '</label>' +
             selectHtml +
           '</div>'
         );
       }).join("");
+    }
 
+    function tampilkanFormBooking() {
+      if (!paketAktif) return;
+      const prefix = currentLang === "en" ? "Booking Form - " : "Form Pemesanan - ";
+      document.getElementById("modalTitle").textContent = prefix + paketAktif.nama;
+      document.getElementById("bookingPackageName").textContent = paketAktif.nama;
+      document.getElementById("bookingUnitPrice").textContent = currentLang === "en"
+        ? "Starting from: " + formatRupiah(paketAktif.hargaAngka) + " / pax (" + paketAktif.durasiDefault + ", 3-Star Hotel)"
+        : "Harga mulai dari: " + formatRupiah(paketAktif.hargaAngka) + " / pax (durasi " + paketAktif.durasiDefault + ", Hotel Bintang 3)";
+
+      document.getElementById("durasiPaket").value = paketAktif.durasiDefault || "3H2M";
+      document.getElementById("pilihanHotel").value = "Hotel Bintang 3 (Default)";
+
+      renderAddonList();
       hitungTotal();
       hitungTglPulang();
       document.getElementById("stepDetail").style.display = "none";
@@ -875,13 +1185,7 @@
     function toggleAddonOpsi(cb) {
       const id = cb.getAttribute("data-id");
       const wrap = document.getElementById("wrap-" + id);
-      if (wrap) {
-        if (cb.checked) {
-          wrap.classList.add("active");
-        } else {
-          wrap.classList.remove("active");
-        }
-      }
+      if (wrap) wrap.classList.toggle("active", cb.checked);
       hitungTotal();
     }
 
@@ -896,15 +1200,23 @@
       if (!paketAktif) return;
       const pax = parseInt(document.getElementById("jumlahPax").value, 10) || 1;
       const durasiTerpilih = document.getElementById("durasiPaket").value;
+      const hotelTerpilih = document.getElementById("pilihanHotel").value;
       const totalDasar = paketAktif.hargaAngka * pax;
       const jumlahAddon = document.querySelectorAll(".addon-checkbox:checked").length;
 
       const info = [];
       if (durasiTerpilih !== paketAktif.durasiDefault) {
-        info.push("Durasi " + durasiTerpilih + " (penyesuaian harga dikonfirmasi via WA)");
+        info.push(currentLang === "en"
+          ? "Duration " + durasiTerpilih + " (price adjusted via WA)"
+          : "Durasi " + durasiTerpilih + " (penyesuaian harga via WA)");
+      }
+      if (hotelTerpilih !== "Hotel Bintang 3 (Default)") {
+        info.push("Upgrade: " + hotelTerpilih);
       }
       if (jumlahAddon > 0) {
-        info.push("+ " + jumlahAddon + " tambahan custom dipilih (harga dikonfirmasi via WA)");
+        info.push(currentLang === "en"
+          ? "+ " + jumlahAddon + " custom add-on selected (confirmed via WA)"
+          : "+ " + jumlahAddon + " tambahan custom dipilih (harga via WA)");
       }
 
       const summaryEl = document.getElementById("bookingAddonSummary");
@@ -954,6 +1266,7 @@
       const tgl = document.getElementById("tglBerangkat").value;
       const tglPulang = document.getElementById("tglPulang").value;
       const pax = parseInt(document.getElementById("jumlahPax").value, 10) || 1;
+      const hotel = document.getElementById("pilihanHotel").value;
       const alamat = document.getElementById("alamatPemesan").value.trim();
       const catatan = document.getElementById("catatanKhusus").value.trim() || "-";
 
@@ -963,32 +1276,53 @@
         const namaAddon = cb.getAttribute("data-nama");
         const selectEl = document.getElementById("select-" + id);
         const detailOpsi = selectEl ? " [" + selectEl.value + "]" : "";
-        daftarAddon.push("- " + namaAddon + detailOpsi + " (mohon konfirmasi harga)");
+        daftarAddon.push("- " + namaAddon + detailOpsi + (currentLang === "en" ? " (please confirm price)" : " (mohon konfirmasi harga)"));
       });
 
-      const teksAddon = daftarAddon.length > 0 ? "\n" + daftarAddon.join("\n") : " Tidak ada";
+      const teksAddon = daftarAddon.length > 0 ? "\n" + daftarAddon.join("\n") : (currentLang === "en" ? " None" : " Tidak ada");
       const totalHargaDasar = formatRupiah(paketAktif.hargaAngka * pax);
 
-      const pesan =
-        "*BOOKING ORDER - TRAVELORA*\n" +
-        "==========================\n" +
-        "ID Booking : " + idBooking + "\n" +
-        "Paket Wisata : " + paketAktif.nama + "\n" +
-        "Durasi Pilihan : " + durasi + "\n" +
-        "Tgl Berangkat : " + tgl + "\n" +
-        "Tgl Pulang : " + tglPulang + "\n" +
-        "Jumlah Peserta : " + pax + " Pax\n" +
-        "Estimasi Paket Dasar : " + totalHargaDasar + "\n" +
-        "Custom Tambahan (Add-on) :" + teksAddon + "\n\n" +
-        "*DATA PEMESAN*\n" +
-        "Nama Lengkap : " + nama + "\n" +
-        "No. KTP/Passport : " + identitas + "\n" +
-        "Alamat : " + alamat + "\n" +
-        "No. WhatsApp : " + wa + "\n" +
-        "Email : " + email + "\n" +
-        "Catatan : " + catatan + "\n" +
-        "==========================\n" +
-        "Mohon konfirmasi ketersediaan, rincian harga sesuai durasi & tambahan (jika ada), serta instruksi pembayaran. Terima kasih!";
+      const pesan = currentLang === "en"
+        ? "*BOOKING ORDER - TRAVELORA*\n" +
+          "==========================\n" +
+          "Booking ID : " + idBooking + "\n" +
+          "Tour Package : " + paketAktif.nama + "\n" +
+          "Duration : " + durasi + "\n" +
+          "Departure Date : " + tgl + "\n" +
+          "Return Date : " + tglPulang + "\n" +
+          "Guests : " + pax + " Pax\n" +
+          "Accommodation : " + hotel + "\n" +
+          "Estimated Base Price : " + totalHargaDasar + "\n" +
+          "Custom Add-ons :" + teksAddon + "\n\n" +
+          "*GUEST DETAILS*\n" +
+          "Full Name : " + nama + "\n" +
+          "ID/Passport No. : " + identitas + "\n" +
+          "Address : " + alamat + "\n" +
+          "WhatsApp : " + wa + "\n" +
+          "Email : " + email + "\n" +
+          "Notes : " + catatan + "\n" +
+          "==========================\n" +
+          "Please confirm availability, final price based on duration/hotel/add-ons, and payment instructions. Thank you!"
+        : "*BOOKING ORDER - TRAVELORA*\n" +
+          "==========================\n" +
+          "ID Booking : " + idBooking + "\n" +
+          "Paket Wisata : " + paketAktif.nama + "\n" +
+          "Durasi Pilihan : " + durasi + "\n" +
+          "Tgl Berangkat : " + tgl + "\n" +
+          "Tgl Pulang : " + tglPulang + "\n" +
+          "Jumlah Peserta : " + pax + " Pax\n" +
+          "Akomodasi / Hotel : " + hotel + "\n" +
+          "Estimasi Paket Dasar : " + totalHargaDasar + "\n" +
+          "Custom Tambahan (Add-on) :" + teksAddon + "\n\n" +
+          "*DATA PEMESAN*\n" +
+          "Nama Lengkap : " + nama + "\n" +
+          "No. KTP/Passport : " + identitas + "\n" +
+          "Alamat : " + alamat + "\n" +
+          "No. WhatsApp : " + wa + "\n" +
+          "Email : " + email + "\n" +
+          "Catatan : " + catatan + "\n" +
+          "==========================\n" +
+          "Mohon konfirmasi ketersediaan, rincian harga sesuai durasi, akomodasi, & tambahan (jika ada), serta instruksi pembayaran. Terima kasih!";
 
       window.open("https://wa.me/" + nomorWA + "?text=" + encodeURIComponent(pesan), "_blank");
       tutupDetail();
@@ -1001,6 +1335,7 @@
     }
 
     document.addEventListener("keydown", e => { if (e.key === "Escape") tutupDetail(); });
+    setLanguage(currentLang);
   </script>
 </body>
 </html>
